@@ -124,7 +124,7 @@ function headerHtml(currentLabel) {
   return `
   <header class="rb-top">
     <a href="../index.html" class="rb-brand" aria-label="Volver al sitio principal">
-      <img src="../assets/img/logo-az.png" alt="Alejandra Zerdá" />
+      <img src="../assets/img/logo-cangreja.png" alt="Cangreja.dev" />
     </a>
     <span class="rb-brand-sep">/</span>
     <span class="rb-brand-cur">${escapeHtml(label)}</span>

@@ -105,7 +105,7 @@ h1, h2, h3 { font-family: var(--f-head); color: var(--text-strong); }
 .rb-brand img {
   height: 42px;
   width: auto;
-  max-width: 64px;
+  max-width: 200px;
 }
 .rb-brand-sep {
   color: var(--faint);
@@ -430,6 +430,6 @@ footer p { font-family: var(--f-mono); color: var(--muted); font-size: 13px; }
 /* Small screens */
 @media (max-width: 640px) {
   .rb-top { height: 60px; padding: 0 14px; gap: 10px; }
-  .rb-brand img { height: 36px; }
+  .rb-brand img { height: 34px; max-width: 160px; }
   .rb-brand-sep, .rb-brand-cur { display: none; }
 }

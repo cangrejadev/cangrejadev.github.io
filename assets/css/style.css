@@ -138,6 +138,17 @@
       color: var(--text-strong); text-decoration: none;
     }
     .brand-icon { font-size: 1.6rem; }
+    img.brand-icon,
+    img.footer-logo {
+      width: auto;
+      height: 46px;
+      max-width: min(220px, 52vw);
+    }
+    img.footer-logo { height: 54px; max-width: 260px; }
+    :root[data-theme="dark"] img.brand-icon,
+    :root[data-theme="dark"] img.footer-logo {
+      filter: invert(1) hue-rotate(180deg);
+    }
     .mainnav { flex: 1; display: flex; justify-content: center; min-width: 0; }
     .mainnav ul {
       list-style: none; margin: 0; padding: 0;
@@ -670,5 +681,5 @@
       .mainnav a { display: block; font-size: 15px; padding: 8px 0; }
     }
     @media (max-width: 980px) { :root { --gutter: 28px; } }
-    @media (max-width: 720px) { :root { --gutter: 16px; } body { font-size: 16px; } .topbar { height: 68px; gap: 10px; } .block-section { padding-top: 68px; } .footer-row { flex-direction: column; align-items: flex-start; } }
+    @media (max-width: 720px) { :root { --gutter: 16px; } body { font-size: 16px; } .topbar { height: 68px; gap: 10px; } .block-section { padding-top: 68px; } .footer-row { flex-direction: column; align-items: flex-start; } img.brand-icon { height: 36px; } img.footer-logo { height: 44px; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
