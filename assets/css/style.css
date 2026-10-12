@@ -128,7 +128,7 @@
       position: sticky; top: 0; z-index: 50;
       height: 80px;
       display: flex; align-items: center; gap: 20px;
-      padding: 0 max(var(--gutter), calc((100vw - var(--page-w) - 160px) / 2));
+      padding: 0 max(var(--gutter), calc((100vw - var(--page-w) - 360px) / 2));
       background: var(--paper);
       border-bottom: 2px solid var(--border);
     }
