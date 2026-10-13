@@ -767,7 +767,7 @@
 
       const DRAFT_KEY = "site-admin-draft-v4";
       const GH_SETTINGS_KEY = "site-admin-gh-settings-v1";
-      const COLORS = ["orange", "blue", "green", "purple", "yellow", "pink"];
+      const COLORS = ["blue", "green", "purple"];
       const TAG_COLORS = ["purple", "blue", "green", "orange", "pink", "yellow"];
 
       /* ==================================================================
@@ -1089,10 +1089,16 @@
               cat_es: langText($(".wd-cat", a), "es"),
             };
           },
-          render: (o) =>
-            `<a class="wd-card" data-category="${escAttr(o.category)}" href="${escAttr(o.link || "#")}" target="_blank" rel="noopener">` +
-            `<span class="wd-thumb"><img src="${escAttr(o.image)}" alt="${escAttr(o.alt || o.title)}" loading="lazy" /></span>` +
-            `<span class="wd-body"><span class="wd-title">${esc(o.title)}</span><span class="wd-cat">${bi(o.cat, o.cat_es)}</span></span></a>`,
+          render: (o) => {
+            const inner =
+              `<span class="wd-thumb"><img src="${escAttr(o.image)}" alt="${escAttr(o.alt || o.title)}" loading="lazy" /></span>` +
+              `<span class="wd-body"><span class="wd-title">${esc(o.title)}</span><span class="wd-cat">${bi(o.cat, o.cat_es)}</span></span>`;
+            const cat = escAttr(o.category);
+            if (!String(o.link || "").trim()) {
+              return `<div class="wd-card wd-card-static" data-category="${cat}">${inner}</div>`;
+            }
+            return `<a class="wd-card" data-category="${cat}" href="${escAttr(o.link)}" target="_blank" rel="noopener">${inner}</a>`;
+          },
         },
         experience: timelineList("experience", "Experiencia laboral", "Agregar experiencia"),
         education: timelineList("education", "Formación y certificaciones", "Agregar estudio"),
