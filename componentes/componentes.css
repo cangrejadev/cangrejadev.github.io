@@ -512,6 +512,9 @@
     background: #0f2d36;
     border-color: rgba(94, 197, 219, 0.35);
   }
+  :root:not([data-theme="light"]) .note-pink blockquote {
+    color: #ffffff;
+  }
 }
 
 :root[data-theme="dark"] .note-dark {
@@ -541,6 +544,9 @@
 :root[data-theme="dark"] .note-pink {
   background: #0f2d36;
   border-color: rgba(94, 197, 219, 0.35);
+}
+:root[data-theme="dark"] .note-pink blockquote {
+  color: #ffffff;
 }
 /* ==========================================================================
    PÁGINA DEL CATÁLOGO — solo la documentación de componentes

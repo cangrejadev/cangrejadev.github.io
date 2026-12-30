@@ -1,0 +1,155 @@
+[
+  {
+    "slug": "como-disene-un-bot-para-buscar-empleo-antes-de-escribir-una-sola-linea-de-prompt",
+    "title": "Cómo diseñé un bot para buscar empleo (antes de escribir una sola línea de prompt)",
+    "date": "2026-10-29",
+    "categories": [
+      "Sin categoría"
+    ],
+    "tags": [],
+    "excerpt": "Cómo diseñé un bot que revisa vacantes, adapta la hoja de vida y hace seguimiento de las postulaciones.",
+    "featured": "assets/img/blog/Como-disene-un-bot-para-buscar-empleo.jpg"
+  },
+  {
+    "slug": "un-viaje-por-el-eje-cafetero-y-la-sucursal-del-cielo",
+    "title": "Un Viaje por el eje cafetero y la sucursal del cielo.",
+    "date": "2024-07-01",
+    "categories": [
+      "Sin categoría"
+    ],
+    "tags": [
+      "FlisolColombia",
+      "Software Libre",
+      "Ubuntu"
+    ],
+    "excerpt": "Un recorrido por Armenia, Cali y Pereira para hablar de Ubuntu 24.04 y software libre en FLISOL.",
+    "featured": "assets/img/blog/photo1719862977.jpeg"
+  },
+  {
+    "slug": "ruta-de-aprendizaje",
+    "title": "Cómo construir tu propia ruta de aprendizaje en Frontend",
+    "date": "2023-09-18",
+    "categories": [
+      "Sin categoría"
+    ],
+    "tags": [],
+    "excerpt": "Cómo armar una ruta de aprendizaje en frontend, clara y enfocada en tus objetivos.",
+    "featured": "assets/img/blog/S1-Mentorias-G-frontend.jpg"
+  },
+  {
+    "slug": "recursos",
+    "title": "Todo lo que necesitas para avanzar",
+    "date": "2023-09-18",
+    "categories": [
+      "Sin categoría"
+    ],
+    "tags": [],
+    "excerpt": "Guías, plantillas y herramientas para avanzar en gestión de proyectos y transformación digital.",
+    "featured": "assets/img/blog/desarrollo-web.jpg"
+  },
+  {
+    "slug": "publicaciones-y-participaciones",
+    "title": "Publicaciones y participaciones",
+    "date": "2022-06-29",
+    "categories": [
+      "Sin categoría"
+    ],
+    "tags": [],
+    "excerpt": "Podcasts, artículos y charlas sobre mujeres en tecnología, software libre y teletrabajo.",
+    "featured": null
+  },
+  {
+    "slug": "pasar-un-proyecto-de-drupal-composer-a-drupal-recomended",
+    "title": "Pasar un proyecto de drupal-composer a drupal-recomended",
+    "date": "2021-06-08",
+    "categories": [
+      "Desarrollo Web"
+    ],
+    "tags": [
+      "Composer",
+      "Drupal",
+      "Drupal 8"
+    ],
+    "excerpt": "Pasos para migrar un proyecto Drupal de drupal-composer a drupal/core-recommended.",
+    "featured": "assets/img/blog/drupal-actualizacion.jpeg"
+  },
+  {
+    "slug": "actualizacion-core-drupal-composer",
+    "title": "Actualización de core de Drupal 8 con Composer",
+    "date": "2021-06-08",
+    "categories": [
+      "Desarrollo Web"
+    ],
+    "tags": [
+      "Drupal"
+    ],
+    "excerpt": "Cómo actualizar el core de Drupal 8 con Composer y Drush, después de respaldar el sitio.",
+    "featured": null
+  },
+  {
+    "slug": "actualizacion-del-core-de-drupal-7",
+    "title": "Actualizar el core de Drupal 7 usando file patch",
+    "date": "2020-11-30",
+    "categories": [
+      "Desarrollo Web"
+    ],
+    "tags": [
+      "Drupal",
+      "Drupal 7"
+    ],
+    "excerpt": "Cómo actualizar el core de Drupal 7 con un archivo patch y comandos habituales.",
+    "featured": "assets/img/blog/drupal-actualizacion.jpeg"
+  },
+  {
+    "slug": "que-es-el-teletrabajo",
+    "title": "¿Cómo trabajar desde casa y no morir en el intento?",
+    "date": "2020-03-12",
+    "categories": [
+      "Blog"
+    ],
+    "tags": [
+      "Herramientas",
+      "Steam",
+      "Teletrabajo",
+      "transformación digital"
+    ],
+    "excerpt": "Experiencia, dificultades y una metodología para trabajar desde casa.",
+    "featured": null
+  },
+  {
+    "slug": "diferencias-entre-diseno-web-y-desarrollo-web",
+    "title": "Diseño web VS Desarrollo Web",
+    "date": "2018-08-10",
+    "categories": [
+      "Blog"
+    ],
+    "tags": [
+      "css",
+      "Desarrollo web",
+      "Diseño web",
+      "Front End",
+      "html",
+      "JS"
+    ],
+    "excerpt": "En qué se diferencian el diseño web y el desarrollo web, y por qué se complementan.",
+    "featured": "assets/img/blog/diseno-web-1.png"
+  },
+  {
+    "slug": "geek-girls-tambien-es-software-libre",
+    "title": "Geek Girls también es Software Libre",
+    "date": "2018-04-19",
+    "categories": [
+      "Blog"
+    ],
+    "tags": [
+      "FLISOL",
+      "Geek Girls",
+      "GNU/LINUX",
+      "Linux",
+      "Mozilla",
+      "Software Libre"
+    ],
+    "excerpt": "Cómo Geek Girls LatAm se sumó a FLISOL 2018 para compartir software libre con la comunidad.",
+    "featured": null
+  }
+]

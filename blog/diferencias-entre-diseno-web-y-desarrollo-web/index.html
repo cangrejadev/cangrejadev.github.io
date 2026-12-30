@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es" data-ui-lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Diseño web VS Desarrollo Web — Alejandra Zerdá</title>
+    <meta name="description" content="Muchos piensan tener claro cuales son sus diferencias, la gran mayoría confunde los perfiles y piensan que sus funciones son las mismas o similares. El diseño…">
+    <meta name="title-es" content="Diseño web VS Desarrollo Web — Alejandra Zerdá">
+    <meta name="description-es" content="Muchos piensan tener claro cuales son sus diferencias, la gran mayoría confunde los perfiles y piensan que sus funciones son las mismas o similares. El diseño…">
+    <meta name="author" content="Alejandra Zerdá Guzmán">
+    <meta property="og:title" content="Diseño web VS Desarrollo Web — Alejandra Zerdá">
+    <meta property="og:description" content="Muchos piensan tener claro cuales son sus diferencias, la gran mayoría confunde los perfiles y piensan que sus funciones son las mismas o similares. El diseño…">
+    <meta property="og:type" content="article">
+    <link rel="canonical" href="https://www.cangreja.dev/blog/diferencias-entre-diseno-web-y-desarrollo-web/">
+    <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+    <link rel="icon" href="../../assets/img/favicon.ico">
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var lang = null;
+        var theme = null;
+        try {
+          var params = new URLSearchParams(location.search);
+          lang = params.get("lang");
+        } catch (e) {}
+        try {
+          lang = lang || localStorage.getItem("az-lang");
+          theme = localStorage.getItem("az-theme");
+        } catch (e) {}
+        if (lang !== "es" && lang !== "en") {
+          lang = /^es\b/i.test(navigator.language || "") ? "es" : "en";
+        }
+        root.setAttribute("data-ui-lang", lang);
+        root.setAttribute("lang", lang);
+        if (theme === "dark" || theme === "light") root.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/css/fonts.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../componentes/componentes.css">
+    <link rel="stylesheet" href="../../assets/css/site.css">
+    <link rel="stylesheet" href="../../assets/css/blog.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      <span data-lang="en">Skip to content</span><span data-lang="es">Saltar al contenido</span>
+    </a>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Alejandra Zerdá">
+        <img class="brand-icon" src="../../assets/img/logo-cangreja.png" alt="Cangreja.dev" width="199" height="46">
+      </a>
+      <nav class="mainnav" id="mainnav" aria-label="Main">
+        <ul id="myMenu">
+          <li data-menuanchor="about"><a href="/#about"><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a></li>
+          <li data-menuanchor="services"><a href="/#services"><span data-lang="en">Services</span><span data-lang="es">Servicios</span></a></li>
+          <li data-menuanchor="process"><a href="/#process"><span data-lang="en">How I work</span><span data-lang="es">Cómo trabajo</span></a></li>
+          <li data-menuanchor="portfolio"><a href="/#portfolio"><span data-lang="en">Projects</span><span data-lang="es">Proyectos</span></a></li>
+          <li data-menuanchor="web-design"><a href="/#web-design"><span data-lang="en">Web design</span><span data-lang="es">Diseños web</span></a></li>
+          <li data-menuanchor="resume"><a href="/#resume"><span data-lang="en">Experience</span><span data-lang="es">Experiencia</span></a></li>
+          <li data-menuanchor="client"><a href="/#testimonial"><span data-lang="en">Recommendations</span><span data-lang="es">Recomendaciones</span></a></li>
+          <li data-menuanchor="blog"><a href="/blog/"><span data-lang="en">Blog</span><span data-lang="es">Blog</span></a></li>
+          <li data-menuanchor="contact"><a href="/#contact"><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a></li>
+        </ul>
+      </nav>
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language / Idioma">
+          <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        </button>
+        <a class="btn btn-primary btn-sm topbar-cta" href="/#contact">
+          ♥ <span data-lang="en">Let's talk</span><span data-lang="es">Hablemos</span>
+        </a>
+        <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-controls="mainnav" aria-expanded="false" aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="page blog-page">
+      <p class="post-back"><a class="text-link" href="/blog/"><span data-lang="en">← All articles</span><span data-lang="es">← Todos los artículos</span></a></p>
+      <article class="post">
+        <header class="post-header">
+          <p class="muted"><span data-lang="en">Article</span><span data-lang="es">Artículo</span></p>
+          <h1>Diseño web VS Desarrollo Web</h1>
+          <p class="post-meta">
+            <span>Alejandra Zerdá</span>
+            <time class="b-date" datetime="2018-08-10">2018-08-10</time>
+          </p>
+          <p class="chips post-chips"><span>Blog</span><span>css</span><span>Desarrollo web</span><span>Diseño web</span><span>Front End</span><span>html</span><span>JS</span></p>
+        </header>
+        <figure class="post-featured"><img src="../../assets/img/blog/diseno-web-1.png" alt="Diseño web VS Desarrollo Web"></figure>
+        <div class="post-body">
+<div class="et_pb_section et_pb_section_1 et_section_regular" >
+				
+				
+				
+				
+				
+				
+				<div class="et_pb_row et_pb_row_0">
+				<div class="et_pb_column et_pb_column_4_4 et_pb_column_0  et_pb_css_mix_blend_mode_passthrough et-last-child">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_text et_pb_text_0  et_pb_text_align_justified et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_text_inner"><p>Muchos piensan tener claro cuales son sus diferencias, la gran mayoría confunde los perfiles y piensan que sus funciones son las mismas o similares.  El diseño y el desarrollo web son profesiones con enfoques diferentes, pero esto no indica que compitan entre si, al contrario, se complementan y se fortalecen al momento de trabajar en conjunto para desarrollar un sitio web.</p>
+<p>Con esta publicación quiero ayudarles a aclarar las diferencias entre estos roles, para que sirve cada uno, y porque son importantes en el momento de crear un sitio web.</p></div>
+			</div>
+			</div>
+				
+				
+				
+				
+			</div><div class="et_pb_row et_pb_row_1">
+				<div class="et_pb_column et_pb_column_1_2 et_pb_column_1  et_pb_css_mix_blend_mode_passthrough">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_text et_pb_text_1  et_pb_text_align_left et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_text_inner"><h2>Diseñador Web</h2></div>
+			</div><div class="et_pb_module et_pb_text et_pb_text_2  et_pb_text_align_justified et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_text_inner"><p>La definición del perfil de un <strong>diseñador web</strong> a primera vista es un poco confuso, unos piensan que debe ser un diseñador con conocimientos en algunos lenguajes como HTML, CSS y JS. Otros dicen que debe ser un programador con perfil de diseñador gráfico y manejar herramientas como Photoshop, Illustrator ( GIMP e Inkscape, Software Libre).</p>
+<p>El <strong><em>diseñador web</em></strong> es aquel que se encarga de la parte estética del sitio, debe crear algo atractivo y fácil de navegar para el usuario.  Debe pensar en cuales serán las funciones y como sera la experiencia del usuario en el momento de interactuar con el. Por esto, no solo debe tener conocimientos en diseño sino también es usabilidad y experiencia de usuario. (UX &#8211; UI).</p></div>
+			</div>
+			</div><div class="et_pb_column et_pb_column_1_2 et_pb_column_2  et_pb_css_mix_blend_mode_passthrough et-last-child">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_image et_pb_image_0">
+				
+				
+				
+				
+				<span class="et_pb_image_wrap "><img decoding="async" width="882" height="462" src="../../assets/img/blog/diseno-web.png" alt="" title="" srcset="../../assets/img/blog/diseno-web.png 882w, ../../assets/img/blog/diseno-web-600x314.png 600w, ../../assets/img/blog/diseno-web-300x157.png 300w, ../../assets/img/blog/diseno-web-768x402.png 768w" sizes="(max-width: 882px) 100vw, 882px" class="wp-image-206554" /></span>
+			</div>
+			</div>
+				
+				
+				
+				
+			</div><div class="et_pb_row et_pb_row_2">
+				<div class="et_pb_column et_pb_column_4_4 et_pb_column_3  et_pb_css_mix_blend_mode_passthrough et-last-child">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_text et_pb_text_3  et_pb_text_align_justified et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_text_inner"><p>El <strong>diseño web</strong>  debe ser atractivo a simple vista ademas de funcional. Este es la guiá del usuario para interactuar con el sitio, es el que le dice cómo y dónde podrá encontrar la información que busca y qué acciones puede hacer sobre la pagina. Para resumir, el papel del diseñador es crear la línea gráfica y funcional de un sitio web pensando desde las necesidades del cliente y el usuario final.</p></div>
+			</div>
+			</div>
+				
+				
+				
+				
+			</div><div class="et_pb_row et_pb_row_3">
+				<div class="et_pb_column et_pb_column_1_2 et_pb_column_4  et_pb_css_mix_blend_mode_passthrough">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_image et_pb_image_1">
+				
+				
+				
+				
+				<span class="et_pb_image_wrap "><img decoding="async" width="1080" height="721" src="../../assets/img/blog/desarrollo-web.jpg" alt="" title="" srcset="../../assets/img/blog/desarrollo-web.jpg 1080w, ../../assets/img/blog/desarrollo-web-600x401.jpg 600w, ../../assets/img/blog/desarrollo-web-300x200.jpg 300w, ../../assets/img/blog/desarrollo-web-768x513.jpg 768w, ../../assets/img/blog/desarrollo-web-1024x684.jpg 1024w" sizes="(max-width: 1080px) 100vw, 1080px" class="wp-image-206556" /></span>
+			</div>
+			</div><div class="et_pb_column et_pb_column_1_2 et_pb_column_5  et_pb_css_mix_blend_mode_passthrough et-last-child">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_text et_pb_text_4  et_pb_text_align_left et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_text_inner"><h2>Desarrollador Web</h2></div>
+			</div><div class="et_pb_module et_pb_text et_pb_text_5  et_pb_text_align_justified et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_text_inner"><p>El <strong>Desarrollador web</strong> es el programador, el encargado de construir las bases y estructuras de sitio. Es el que pone el concepto y el diseño en práctica, construye las relaciones y operaciones entre los datos.</p></div>
+			</div><div class="et_pb_module et_pb_text et_pb_text_6  et_pb_text_align_justified et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_text_inner"><p>Un Desarrollador web puede tener 3 especialidades diferentes según su enfoque:</p>
+<h5>1. Desarrollador Front End:</h5>
+<p>Se dedica a las tecnológicas que el cliente recibe. Es el encargado de darle la apariencia al sitio web, toma la línea gráfica y el diseño y lo convierte en código legible para que los navegadores lo puedan interpretar. Los principales lenguajes y metalenguajes que manejan son HTML, CSS  y Javascript.</p>
+<h5>2. Desarrollador Back End:</h5>
+<p>Es el desarrollador que se ocupa de la infraestructura del servidor utilizadas para la entrega y almacenamiento de contenidos del cliente.  Es el mago del equipo, hace que cada acción que se realice sobre los componentes del sitio funcionen de manera correcta y acorde a la interfaz de usuario.</p>
+<h5>3. Desarrollador Full Stack:</h5>
+<p>Son aquellos que manejan los dos perfiles, Front y Back.</p></div>
+			</div>
+			</div>
+				
+				
+				
+				
+			</div><div class="et_pb_row et_pb_row_4">
+				<div class="et_pb_column et_pb_column_4_4 et_pb_column_6  et_pb_css_mix_blend_mode_passthrough et-last-child">
+				
+				
+				
+				
+				<div class="et_pb_module et_pb_text et_pb_text_7  et_pb_text_align_justified et_pb_bg_layout_light">
+				
+				
+				
+				
+				<div class="et_pb_text_inner"><p>Ya teniendo claro los perfiles podemos orientar el desarrollo de un sitio web según las necesidades y objetivos para los cuales se crea. Es importante no delegar estas funciones en una sola persona, pues aunque tenga la destreza y capacidad, uno de los perfiles sera el dominante, y esto nos podría llevar a tener una página atractiva pero con problemas en la estructuración y manejo de la información, o una página bien estructurada desde el punto de vista ingenieril, pero con problemas de usabilidad y con poco agrado visual. Es importante que si deseas tener un sitio web completo debes invertir tanto en el desarrollo como en el diseño y así tendrás una pagina que atraerá a nuevos clientes y ayude a fortalecer tu negocio.</p></div>
+			</div>
+			</div>
+				
+				
+				
+				
+			</div>
+				
+				
+			</div></p>
+
+        </div>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="page">
+        <p class="footer-quote">
+          <span data-lang="en">“It's not about the tools you use, but what you create with them.”</span><span data-lang="es">“No se trata de las herramientas que usas, sino de lo que creas con ellas.”</span>
+        </p>
+        <div class="footer-row">
+          <a href="/"><img class="footer-logo" src="../../assets/img/logo-cangreja.png" alt="Cangreja.dev" width="234" height="54"></a>
+          <p>© 2026 Alejandra Zerdá Guzmán</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../../assets/js/site.js"></script>
+  </body>
+</html>
