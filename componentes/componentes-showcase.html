@@ -11,6 +11,7 @@
   
   <link rel="stylesheet" href="componentes.css" />
   <link rel="stylesheet" href="/../assets/css/style.css" />
+  <link rel="stylesheet" href="/../assets/css/blog.css" />
 
 </head>
 <body>
@@ -88,6 +89,7 @@
           <li><a href="#filters">Filter Pills</a></li>
           <li><a href="#testimonials">Testimonials</a></li>
           <li><a href="#blog">Blog List</a></li>
+          <li><a href="#blogcard">Blog Card</a></li>
           <li><a href="#contact">Contact Callout</a></li>
           <li><a href="#menu">Main Menu (navigation)</a></li>
           <li><a href="#footer">Footer</a></li>
@@ -934,6 +936,50 @@
     <span class="k">&lt;time</span> <span class="a">class</span>=<span class="s">"b-date"</span><span class="k">&gt;</span>2024-07-01<span class="k">&lt;/time&gt;</span>
   <span class="k">&lt;/a&gt;</span>
 <span class="k">&lt;/div&gt;</span></pre>
+      </article>
+    </section>
+
+    <!-- 19b. BLOG CARD -->
+    <section class="page block-section" id="blogcard">
+      <h2>Blog Card</h2>
+      <p class="muted">blog.css</p>
+      <article class="component">
+        <div class="component-header">
+          <h3>Blog Card (.wd-card)</h3>
+          <div class="meta">Tarjeta del listado: imagen, título, resumen, categoría y botón Ver más</div>
+        </div>
+        <div class="component-preview">
+          <div class="wd-grid blog-index">
+            <article class="wd-card">
+              <span class="wd-thumb"><img src="../assets/img/blog/S1-Mentorias-G-frontend.jpg" alt="Cómo construir tu propia ruta de aprendizaje en Frontend" loading="lazy"></span>
+              <span class="wd-body">
+                <span class="wd-title">Cómo construir tu propia ruta de aprendizaje en Frontend</span>
+                <span class="wd-summary">Cómo armar una ruta de aprendizaje en frontend, clara y enfocada en tus objetivos.</span>
+                <span class="wd-cat">Blog</span>
+                <a class="btn btn-sm wd-more" href="/blog/ruta-de-aprendizaje/">Ver más</a>
+              </span>
+            </article>
+            <article class="wd-card">
+              <span class="wd-thumb"><img src="../assets/img/blog/drupal-actualizacion.jpeg" alt="Actualización de core de Drupal 8 con Composer" loading="lazy"></span>
+              <span class="wd-body">
+                <span class="wd-title">Actualización de core de Drupal 8 con Composer</span>
+                <span class="wd-summary">Cómo actualizar el core de Drupal 8 con Composer y Drush, después de respaldar el sitio.</span>
+                <span class="wd-cat">Desarrollo web</span>
+                <a class="btn btn-sm wd-more" href="/blog/actualizacion-core-drupal-composer/">Ver más</a>
+              </span>
+            </article>
+          </div>
+        </div>
+        <pre class="component-code"><span class="k">&lt;article</span> <span class="a">class</span>=<span class="s">"wd-card"</span><span class="k">&gt;</span>
+  <span class="k">&lt;span</span> <span class="a">class</span>=<span class="s">"wd-thumb"</span><span class="k">&gt;&lt;img</span> <span class="a">src</span>=<span class="s">"thumb.jpg"</span> <span class="a">alt</span>=<span class="s">"Título"</span> <span class="a">loading</span>=<span class="s">"lazy"</span><span class="k">/&gt;&lt;/span&gt;</span>
+  <span class="k">&lt;span</span> <span class="a">class</span>=<span class="s">"wd-body"</span><span class="k">&gt;</span>
+    <span class="k">&lt;span</span> <span class="a">class</span>=<span class="s">"wd-title"</span><span class="k">&gt;</span>Título del artículo<span class="k">&lt;/span&gt;</span>
+    <span class="k">&lt;span</span> <span class="a">class</span>=<span class="s">"wd-summary"</span><span class="k">&gt;</span>Resumen corto de lo que habla el artículo.<span class="k">&lt;/span&gt;</span>
+    <span class="k">&lt;span</span> <span class="a">class</span>=<span class="s">"wd-cat"</span><span class="k">&gt;</span>Blog<span class="k">&lt;/span&gt;</span>
+    <span class="k">&lt;a</span> <span class="a">class</span>=<span class="s">"btn btn-sm wd-more"</span> <span class="a">href</span>=<span class="s">"/blog/articulo/"</span><span class="k">&gt;</span>Ver más<span class="k">&lt;/a&gt;</span>
+  <span class="k">&lt;/span&gt;</span>
+<span class="k">&lt;/article&gt;</span></pre>
+        <div class="component-specs"><strong>Specs:</strong> misma tarjeta que la galería (.wd-card) · resumen en var(--muted) · botón .btn.btn-sm al pie de la tarjeta</div>
       </article>
     </section>
 
