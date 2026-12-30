@@ -86,6 +86,7 @@
           <li><a href="#timeline">Experience Timeline</a></li>
           <li><a href="#skills">Skills Groups</a></li>
           <li><a href="#filters">Filter Pills</a></li>
+          <li><a href="#paginator">Paginator</a></li>
           <li><a href="#testimonials">Testimonials</a></li>
           <li><a href="#blog">Blog List</a></li>
           <li><a href="#contact">Contact Callout</a></li>
@@ -837,7 +838,86 @@
       </article>
     </section>
 
-    <!-- 18. TESTIMONIALS -->
+    <!-- 18. PAGINATOR -->
+    <section class="page block-section" id="paginator">
+      <h2>Paginator</h2>
+      <p class="muted">style.css · .wd-pager</p>
+      <article class="component">
+        <div class="component-header">
+          <h3>Website design paginator (.wd-pager)</h3>
+          <div class="meta">Diseño permanente de paginación en cangreja.dev · el mismo control del portafolio de diseños web</div>
+        </div>
+        <div class="component-preview">
+          <div class="wd-grid" data-pattern-pager-grid>
+            <a class="wd-card" href="#">
+              <span class="wd-thumb g1">🏛️</span>
+              <span class="wd-body">
+                <span class="wd-title">Laboratorio de Innovación Pública</span>
+                <span class="wd-cat">Custom web</span>
+              </span>
+            </a>
+            <a class="wd-card" href="#">
+              <span class="wd-thumb g2">🌱</span>
+              <span class="wd-body">
+                <span class="wd-title">Nativa Produce</span>
+                <span class="wd-cat">Custom web</span>
+              </span>
+            </a>
+            <a class="wd-card" href="#">
+              <span class="wd-thumb g3">🌸</span>
+              <span class="wd-body">
+                <span class="wd-title">Casa Florida</span>
+                <span class="wd-cat">E-commerce · Custom web</span>
+              </span>
+            </a>
+            <a class="wd-card" href="#">
+              <span class="wd-thumb g1">🏛️</span>
+              <span class="wd-body">
+                <span class="wd-title">Centro de Gobernanza Abierta</span>
+                <span class="wd-cat">Custom web</span>
+              </span>
+            </a>
+          </div>
+          <nav class="wd-pager" id="patternPager" aria-label="Páginas de diseños web">
+            <button type="button" class="wd-pager-btn" data-pattern-page="prev" disabled>
+              <span data-lang="en">Previous</span><span data-lang="es">Anterior</span>
+            </button>
+            <div class="wd-pager-pages" data-pattern-pages>
+              <button type="button" class="wd-pager-btn active" data-pattern-page="1" aria-current="page" aria-label="Página 1">1</button>
+              <button type="button" class="wd-pager-btn" data-pattern-page="2" aria-label="Página 2">2</button>
+              <button type="button" class="wd-pager-btn" data-pattern-page="3" aria-label="Página 3">3</button>
+            </div>
+            <button type="button" class="wd-pager-btn" data-pattern-page="next">
+              <span data-lang="en">Next</span><span data-lang="es">Siguiente</span>
+            </button>
+            <p class="wd-pager-status" data-pattern-status aria-live="polite">
+              <span data-lang="en">Page 1 of 3</span><span data-lang="es">Página 1 de 3</span>
+            </p>
+          </nav>
+        </div>
+        <pre class="component-code"><span class="k">&lt;nav</span> <span class="a">class</span>=<span class="s">"wd-pager"</span> <span class="a">aria-label</span>=<span class="s">"Website design pages"</span><span class="k">&gt;</span>
+  <span class="k">&lt;button</span> <span class="a">type</span>=<span class="s">"button"</span> <span class="a">class</span>=<span class="s">"wd-pager-btn"</span> <span class="a">data-wd-page</span>=<span class="s">"prev"</span> <span class="a">disabled</span><span class="k">&gt;</span>
+    <span class="k">&lt;span</span> <span class="a">data-lang</span>=<span class="s">"en"</span><span class="k">&gt;</span>Previous<span class="k">&lt;/span&gt;&lt;span</span> <span class="a">data-lang</span>=<span class="s">"es"</span><span class="k">&gt;</span>Anterior<span class="k">&lt;/span&gt;</span>
+  <span class="k">&lt;/button&gt;</span>
+  <span class="k">&lt;div</span> <span class="a">class</span>=<span class="s">"wd-pager-pages"</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> <span class="a">type</span>=<span class="s">"button"</span> <span class="a">class</span>=<span class="s">"wd-pager-btn active"</span> <span class="a">aria-current</span>=<span class="s">"page"</span><span class="k">&gt;</span>1<span class="k">&lt;/button&gt;</span>
+    <span class="k">&lt;button</span> <span class="a">type</span>=<span class="s">"button"</span> <span class="a">class</span>=<span class="s">"wd-pager-btn"</span><span class="k">&gt;</span>2<span class="k">&lt;/button&gt;</span>
+    <span class="k">&lt;button</span> <span class="a">type</span>=<span class="s">"button"</span> <span class="a">class</span>=<span class="s">"wd-pager-btn"</span><span class="k">&gt;</span>3<span class="k">&lt;/button&gt;</span>
+  <span class="k">&lt;/div&gt;</span>
+  <span class="k">&lt;button</span> <span class="a">type</span>=<span class="s">"button"</span> <span class="a">class</span>=<span class="s">"wd-pager-btn"</span> <span class="a">data-wd-page</span>=<span class="s">"next"</span><span class="k">&gt;</span>
+    <span class="k">&lt;span</span> <span class="a">data-lang</span>=<span class="s">"en"</span><span class="k">&gt;</span>Next<span class="k">&lt;/span&gt;&lt;span</span> <span class="a">data-lang</span>=<span class="s">"es"</span><span class="k">&gt;</span>Siguiente<span class="k">&lt;/span&gt;</span>
+  <span class="k">&lt;/button&gt;</span>
+  <span class="k">&lt;p</span> <span class="a">class</span>=<span class="s">"wd-pager-status"</span><span class="k">&gt;</span>
+    <span class="k">&lt;span</span> <span class="a">data-lang</span>=<span class="s">"en"</span><span class="k">&gt;</span>Page 1 of 3<span class="k">&lt;/span&gt;&lt;span</span> <span class="a">data-lang</span>=<span class="s">"es"</span><span class="k">&gt;</span>Página 1 de 3<span class="k">&lt;/span&gt;</span>
+  <span class="k">&lt;/p&gt;</span>
+<span class="k">&lt;/nav&gt;</span></pre>
+        <div class="component-specs">
+          <strong>Specs:</strong> centrado bajo la grilla · Previous/Anterior y Next/Siguiente en pills · números en círculos · página actual rellena con var(--plum-2) · caption “Page 1 of 3” / “Página 1 de 3” · borde 1.5px solid var(--border) · border-radius 999px · font var(--f-mono)
+        </div>
+      </article>
+    </section>
+
+    <!-- 19. TESTIMONIALS -->
     <section class="page block-section" id="testimonials">
       <h2>Testimonials</h2>
       <p class="muted">testimonials.css</p>
@@ -1218,8 +1298,11 @@
     const langBtns = document.querySelectorAll('.lang-switch button');
     langBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        langBtns.forEach(b => b.setAttribute('aria-pressed', 'false'));
-        btn.setAttribute('aria-pressed', 'true');
+        const lang = btn.getAttribute('data-set-lang') === 'en' ? 'en' : 'es';
+        root.setAttribute('data-ui-lang', lang);
+        root.setAttribute('lang', lang);
+        langBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderPatternPager();
       });
     });
 
@@ -1233,6 +1316,56 @@
         });
       });
     });
+
+    // Paginator pattern (same .wd-pager design as the Website design portfolio)
+    const patternPager = document.getElementById('patternPager');
+    let patternPage = 1;
+    const patternTotal = 3;
+
+    function renderPatternPager() {
+      if (!patternPager) return;
+      const es = root.getAttribute('data-ui-lang') === 'es';
+      patternPager.setAttribute('aria-label', es ? 'Páginas de diseños web' : 'Website design pages');
+      patternPager.querySelectorAll('[data-pattern-page]').forEach(btn => {
+        const action = btn.getAttribute('data-pattern-page');
+        if (action === 'prev') {
+          btn.disabled = patternPage <= 1;
+          return;
+        }
+        if (action === 'next') {
+          btn.disabled = patternPage >= patternTotal;
+          return;
+        }
+        const n = parseInt(action, 10);
+        const on = n === patternPage;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-label', (es ? 'Página ' : 'Page ') + n);
+        if (on) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      });
+      const status = patternPager.querySelector('[data-pattern-status]');
+      if (status) {
+        status.innerHTML =
+          '<span data-lang="en">Page ' + patternPage + ' of ' + patternTotal + '</span>' +
+          '<span data-lang="es">Página ' + patternPage + ' de ' + patternTotal + '</span>';
+      }
+    }
+
+    if (patternPager) {
+      patternPager.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pattern-page]');
+        if (!btn || btn.disabled) return;
+        const action = btn.getAttribute('data-pattern-page');
+        let next = patternPage;
+        if (action === 'prev') next = patternPage - 1;
+        else if (action === 'next') next = patternPage + 1;
+        else next = parseInt(action, 10);
+        if (!next || next === patternPage || next < 1 || next > patternTotal) return;
+        patternPage = next;
+        renderPatternPager();
+      });
+      renderPatternPager();
+    }
   </script>
 </body>
 </html>
