@@ -7,7 +7,7 @@
       "Sin categoría"
     ],
     "tags": [],
-    "excerpt": "Buscar trabajo cansa. Y no lo digo por las entrevistas: lo que agota es todo lo que pasa antes. Abrir veinte pestañas, leer la vacante, ver si de verdad encajo, adaptar la hoja de vida, escribir la carta, llenar el formulario número mil y…",
+    "excerpt": "Cómo diseñé un bot que revisa vacantes, adapta la hoja de vida y hace seguimiento de las postulaciones.",
     "featured": "assets/img/blog/Como-disene-un-bot-para-buscar-empleo.jpg"
   },
   {
@@ -22,7 +22,7 @@
       "Software Libre",
       "Ubuntu"
     ],
-    "excerpt": "En el 2007, mientras cursaba mis estudios en ingeniería de sistemas, un grupo de compañeros me presentó al sistema operativo Ubuntu. En esa época, necesitábamos un CD para poder instalarlo. Quién se iba a imaginar que 17 años después, la c…",
+    "excerpt": "Un recorrido por Armenia, Cali y Pereira para hablar de Ubuntu 24.04 y software libre en FLISOL.",
     "featured": "assets/img/blog/photo1719862977.jpeg"
   },
   {
@@ -33,7 +33,7 @@
       "Sin categoría"
     ],
     "tags": [],
-    "excerpt": "Aprender desarrollo web puede parecer un reto abrumador. Cuando miras todo lo que existe —HTML, CSS, JavaScript, frameworks, herramientas— es fácil perderse entre tutoriales, cursos y listas interminables de recursos. Pero la clave está en…",
+    "excerpt": "Cómo armar una ruta de aprendizaje en frontend, clara y enfocada en tus objetivos.",
     "featured": "assets/img/blog/S1-Mentorias-G-frontend.jpg"
   },
   {
@@ -44,7 +44,7 @@
       "Sin categoría"
     ],
     "tags": [],
-    "excerpt": "En este espacio encontrarás guías, plantillas y herramientas diseñadas para ayudarte a dar el siguiente paso en tu camino digital. Desde gestión de proyectos hasta transformación con inteligencia artificial, cada recurso está creado para q…",
+    "excerpt": "Guías, plantillas y herramientas para avanzar en gestión de proyectos y transformación digital.",
     "featured": "assets/img/blog/desarrollo-web.jpg"
   },
   {
@@ -55,7 +55,7 @@
       "Sin categoría"
     ],
     "tags": [],
-    "excerpt": "Podcast – Decodifica tu futuro : Activismos en el mundo de la programación. Mujeres y código libre 15 desarrolladores españoles responden: sus plataformas favoritas para aprender lenguajes de programación Cuando el feminismo se traslada a…",
+    "excerpt": "Podcasts, artículos y charlas sobre mujeres en tecnología, software libre y teletrabajo.",
     "featured": null
   },
   {
@@ -70,7 +70,7 @@
       "Drupal",
       "Drupal 8"
     ],
-    "excerpt": "Ejecutar los siguientes pasos editando archivos y mediante comandos: Quitar dependencia drupal-scaffold: composer remove drupal-composer/drupal-scaffold Borrar del composer.json los siguientes items «drupal-scaffold»: { «initial»: { «.edit…",
+    "excerpt": "Pasos para migrar un proyecto Drupal de drupal-composer a drupal/core-recommended.",
     "featured": "assets/img/blog/drupal-actualizacion.jpeg"
   },
   {
@@ -83,7 +83,7 @@
     "tags": [
       "Drupal"
     ],
-    "excerpt": "Las siguientes instrucciones incluyen comandos de Drush para facilitar los pasos para la actualización. Esto facilita y agiliza el proceso de actualización del core. Si se trata de un sitio Drupal que ya existe, verifique que esté tiene co…",
+    "excerpt": "Cómo actualizar el core de Drupal 8 con Composer y Drush, después de respaldar el sitio.",
     "featured": null
   },
   {
@@ -97,7 +97,7 @@
       "Drupal",
       "Drupal 7"
     ],
-    "excerpt": "Los últimos años he venido trabajando cada vez con Drupal, y me encontrado que la documentación puede ser un poco confusa y la gran mayoría se encuentra en ingles. Como aporte a la comunidad iré creando contenido sobre algunas labores coti…",
+    "excerpt": "Cómo actualizar el core de Drupal 7 con un archivo patch y comandos habituales.",
     "featured": "assets/img/blog/drupal-actualizacion.jpeg"
   },
   {
@@ -113,7 +113,7 @@
       "Teletrabajo",
       "transformación digital"
     ],
-    "excerpt": "Desde hace varios años se viene hablando sobre una modalidad de trabajo disruptiva, que poco a poco ha hecho cambiar esquemas a nivel organizacional y la forma en como vemos o cuantificamos nuestra productividad en el trabajo. Quiero compa…",
+    "excerpt": "Experiencia, dificultades y una metodología para trabajar desde casa.",
     "featured": null
   },
   {
@@ -131,7 +131,7 @@
       "html",
       "JS"
     ],
-    "excerpt": "Muchos piensan tener claro cuales son sus diferencias, la gran mayoría confunde los perfiles y piensan que sus funciones son las mismas o similares. El diseño y el desarrollo web son profesiones con enfoques diferentes, pero esto no indica…",
+    "excerpt": "En qué se diferencian el diseño web y el desarrollo web, y por qué se complementan.",
     "featured": "assets/img/blog/diseno-web-1.png"
   },
   {
@@ -149,7 +149,7 @@
       "Mozilla",
       "Software Libre"
     ],
-    "excerpt": "La Región Latina desde el año 2005 celebra el Festival Latinoamericano de Instalación de Software Libre FLISOL, en la versión 2018 Geek Girls LatAm se vinculó activamente a la celebración. Ana Belisa Martínez, Diana Reyes y Alejandra Zerda…",
+    "excerpt": "Cómo Geek Girls LatAm se sumó a FLISOL 2018 para compartir software libre con la comunidad.",
     "featured": null
   }
 ]

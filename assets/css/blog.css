@@ -18,6 +18,12 @@
   object-fit: cover;
 }
 
+.blog-index .wd-summary {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 .blog-index .wd-card.is-offpage { display: none; }
 
 .blog-index .wd-pager {
