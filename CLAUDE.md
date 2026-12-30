@@ -1,3 +1,13 @@
+## CSS
+
+Hay tres hojas. Cada regla va en una sola.
+
+- `componentes/componentes.css`: estilo de cada componente. Al crear un componente, su CSS específico se escribe aquí.
+- `assets/css/style.css`: grillas y plantillas generales.
+- `assets/css/site.css`: estilos específicos del home.
+
+Orden de carga: `style.css`, luego `componentes.css`, luego `site.css`. `site.css` se carga solo en el home. Usar rutas relativas.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.

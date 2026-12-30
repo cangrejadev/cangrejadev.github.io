@@ -325,10 +325,10 @@
 
     var currentFilter = "*";
     var currentPage = 1;
-    var pagesEl = pager ? pager.querySelector("[data-wd-pages]") : null;
-    var statusEl = pager ? pager.querySelector("[data-wd-status]") : null;
-    var prevBtn = pager ? pager.querySelector('[data-wd-page="prev"]') : null;
-    var nextBtn = pager ? pager.querySelector('[data-wd-page="next"]') : null;
+    var pagesEl = pager ? pager.querySelector("[data-pager-pages]") : null;
+    var statusEl = pager ? pager.querySelector("[data-pager-status]") : null;
+    var prevBtn = pager ? pager.querySelector('[data-page="prev"]') : null;
+    var nextBtn = pager ? pager.querySelector('[data-page="next"]') : null;
 
     function matchingCards() {
       return Array.prototype.filter.call(grid.querySelectorAll(".wd-card"), function (card) {
@@ -350,8 +350,8 @@
       for (var i = 1; i <= totalPages; i++) {
         var btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "wd-pager-btn" + (i === currentPage ? " active" : "");
-        btn.setAttribute("data-wd-page", String(i));
+        btn.className = "pager-btn" + (i === currentPage ? " active" : "");
+        btn.setAttribute("data-page", String(i));
         btn.setAttribute("aria-label", (currentLang() === "es" ? "Página " : "Page ") + i);
         if (i === currentPage) btn.setAttribute("aria-current", "page");
         btn.textContent = String(i);
@@ -412,11 +412,11 @@
 
     if (pager) {
       pager.addEventListener("click", function (e) {
-        var btn = e.target.closest("[data-wd-page]");
+        var btn = e.target.closest("[data-page]");
         if (!btn || btn.disabled) return;
         var matched = matchingCards();
         var totalPages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
-        var action = btn.getAttribute("data-wd-page");
+        var action = btn.getAttribute("data-page");
         var next = currentPage;
         if (action === "prev") next = currentPage - 1;
         else if (action === "next") next = currentPage + 1;

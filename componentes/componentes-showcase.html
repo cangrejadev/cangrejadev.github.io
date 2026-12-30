@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   
+  <link rel="stylesheet" href="../assets/css/style.css" />
   <link rel="stylesheet" href="componentes.css" />
-  <link rel="stylesheet" href="/../assets/css/style.css" />
 
 </head>
 <body>
@@ -841,78 +841,48 @@
     <!-- 18. PAGINATOR -->
     <section class="page block-section" id="paginator">
       <h2>Paginator</h2>
-      <p class="muted">style.css · .wd-pager</p>
+      <p class="muted">componentes.css · .pager</p>
       <article class="component">
         <div class="component-header">
-          <h3>Website design paginator (.wd-pager)</h3>
-          <div class="meta">Diseño permanente de paginación en cangreja.dev · el mismo control del portafolio de diseños web</div>
+          <h3>Paginator (.pager)</h3>
+          <div class="meta">Control de páginas independiente · Anterior, números y Siguiente</div>
         </div>
         <div class="component-preview">
-          <div class="wd-grid" data-pattern-pager-grid>
-            <a class="wd-card" href="#">
-              <span class="wd-thumb g1">🏛️</span>
-              <span class="wd-body">
-                <span class="wd-title">Laboratorio de Innovación Pública</span>
-                <span class="wd-cat">Custom web</span>
-              </span>
-            </a>
-            <a class="wd-card" href="#">
-              <span class="wd-thumb g2">🌱</span>
-              <span class="wd-body">
-                <span class="wd-title">Nativa Produce</span>
-                <span class="wd-cat">Custom web</span>
-              </span>
-            </a>
-            <a class="wd-card" href="#">
-              <span class="wd-thumb g3">🌸</span>
-              <span class="wd-body">
-                <span class="wd-title">Casa Florida</span>
-                <span class="wd-cat">E-commerce · Custom web</span>
-              </span>
-            </a>
-            <a class="wd-card" href="#">
-              <span class="wd-thumb g1">🏛️</span>
-              <span class="wd-body">
-                <span class="wd-title">Centro de Gobernanza Abierta</span>
-                <span class="wd-cat">Custom web</span>
-              </span>
-            </a>
-          </div>
-          <nav class="wd-pager" id="patternPager" aria-label="Páginas de diseños web">
-            <button type="button" class="wd-pager-btn" data-pattern-page="prev" disabled>
+          <nav class="pager" id="patternPager" aria-label="Páginas">
+            <button type="button" class="pager-btn" data-pattern-page="prev" disabled>
               <span data-lang="en">Previous</span><span data-lang="es">Anterior</span>
             </button>
-            <div class="wd-pager-pages" data-pattern-pages>
-              <button type="button" class="wd-pager-btn active" data-pattern-page="1" aria-current="page" aria-label="Página 1">1</button>
-              <button type="button" class="wd-pager-btn" data-pattern-page="2" aria-label="Página 2">2</button>
-              <button type="button" class="wd-pager-btn" data-pattern-page="3" aria-label="Página 3">3</button>
+            <div class="pager-pages" data-pattern-pages>
+              <button type="button" class="pager-btn active" data-pattern-page="1" aria-current="page" aria-label="Página 1">1</button>
+              <button type="button" class="pager-btn" data-pattern-page="2" aria-label="Página 2">2</button>
+              <button type="button" class="pager-btn" data-pattern-page="3" aria-label="Página 3">3</button>
             </div>
-            <button type="button" class="wd-pager-btn" data-pattern-page="next">
+            <button type="button" class="pager-btn" data-pattern-page="next">
               <span data-lang="en">Next</span><span data-lang="es">Siguiente</span>
             </button>
-            <p class="wd-pager-status" data-pattern-status aria-live="polite">
+            <p class="pager-status" data-pattern-status aria-live="polite">
               <span data-lang="en">Page 1 of 3</span><span data-lang="es">Página 1 de 3</span>
             </p>
           </nav>
         </div>
-        <pre class="component-code"><span class="k">&lt;nav</span> <span class="a">class</span>=<span class="s">"wd-pager"</span> <span class="a">aria-label</span>=<span class="s">"Website design pages"</span><span class="k">&gt;</span>
-  <span class="k">&lt;button</span> <span class="a">type</span>=<span class="s">"button"</span> <span class="a">class</span>=<span class="s">"wd-pager-btn"</span> <span class="a">data-wd-page</span>=<span class="s">"prev"</span> <span class="a">disabled</span><span class="k">&gt;</span>
+        <pre class="component-code"><span class="k">&lt;nav</span> <span class="a">class</span>=<span class="s">"pager"</span> <span class="a">aria-label</span>=<span class="s">"Pages"</span><span class="k">&gt;</span>
+  <span class="k">&lt;button</span> <span class="a">type</span>=<span class="s">"button"</span> <span class="a">class</span>=<span class="s">"pager-btn"</span> <span class="a">data-page</span>=<span class="s">"prev"</span> <span class="a">disabled</span><span class="k">&gt;</span>
     <span class="k">&lt;span</span> <span class="a">data-lang</span>=<span class="s">"en"</span><span class="k">&gt;</span>Previous<span class="k">&lt;/span&gt;&lt;span</span> <span class="a">data-lang</span>=<span class="s">"es"</span><span class="k">&gt;</span>Anterior<span class="k">&lt;/span&gt;</span>
   <span class="k">&lt;/button&gt;</span>
-  <span class="k">&lt;div</span> <span class="a">class</span>=<span class="s">"wd-pager-pages"</span><span class="k">&gt;</span>
-    <span class="k">&lt;button</span> <span class="a">type</span>=<span class="s">"button"</span> <span class="a">class</span>=<span class="s">"wd-pager-btn active"</span> <span class="a">aria-current</span>=<span class="s">"page"</span><span class="k">&gt;</span>1<span class="k">&lt;/button&gt;</span>
-    <span class="k">&lt;button</span> <span class="a">type</span>=<span class="s">"button"</span> <span class="a">class</span>=<span class="s">"wd-pager-btn"</span><span class="k">&gt;</span>2<span class="k">&lt;/button&gt;</span>
-    <span class="k">&lt;button</span> <span class="a">type</span>=<span class="s">"button"</span> <span class="a">class</span>=<span class="s">"wd-pager-btn"</span><span class="k">&gt;</span>3<span class="k">&lt;/button&gt;</span>
+  <span class="k">&lt;div</span> <span class="a">class</span>=<span class="s">"pager-pages"</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> <span class="a">type</span>=<span class="s">"button"</span> <span class="a">class</span>=<span class="s">"pager-btn active"</span> <span class="a">aria-current</span>=<span class="s">"page"</span><span class="k">&gt;</span>1<span class="k">&lt;/button&gt;</span>
+    <span class="k">&lt;button</span> <span class="a">type</span>=<span class="s">"button"</span> <span class="a">class</span>=<span class="s">"pager-btn"</span><span class="k">&gt;</span>2<span class="k">&lt;/button&gt;</span>
+    <span class="k">&lt;button</span> <span class="a">type</span>=<span class="s">"button"</span> <span class="a">class</span>=<span class="s">"pager-btn"</span><span class="k">&gt;</span>3<span class="k">&lt;/button&gt;</span>
   <span class="k">&lt;/div&gt;</span>
-  <span class="k">&lt;button</span> <span class="a">type</span>=<span class="s">"button"</span> <span class="a">class</span>=<span class="s">"wd-pager-btn"</span> <span class="a">data-wd-page</span>=<span class="s">"next"</span><span class="k">&gt;</span>
+  <span class="k">&lt;button</span> <span class="a">type</span>=<span class="s">"button"</span> <span class="a">class</span>=<span class="s">"pager-btn"</span> <span class="a">data-page</span>=<span class="s">"next"</span><span class="k">&gt;</span>
     <span class="k">&lt;span</span> <span class="a">data-lang</span>=<span class="s">"en"</span><span class="k">&gt;</span>Next<span class="k">&lt;/span&gt;&lt;span</span> <span class="a">data-lang</span>=<span class="s">"es"</span><span class="k">&gt;</span>Siguiente<span class="k">&lt;/span&gt;</span>
   <span class="k">&lt;/button&gt;</span>
-  <span class="k">&lt;p</span> <span class="a">class</span>=<span class="s">"wd-pager-status"</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> <span class="a">class</span>=<span class="s">"pager-status"</span><span class="k">&gt;</span>
     <span class="k">&lt;span</span> <span class="a">data-lang</span>=<span class="s">"en"</span><span class="k">&gt;</span>Page 1 of 3<span class="k">&lt;/span&gt;&lt;span</span> <span class="a">data-lang</span>=<span class="s">"es"</span><span class="k">&gt;</span>Página 1 de 3<span class="k">&lt;/span&gt;</span>
   <span class="k">&lt;/p&gt;</span>
 <span class="k">&lt;/nav&gt;</span></pre>
         <div class="component-specs">
-          <strong>Specs:</strong> centrado bajo la grilla · Previous/Anterior y Next/Siguiente en pills · números en círculos · página actual rellena con var(--plum-2) · caption “Page 1 of 3” / “Página 1 de 3” · borde 1.5px solid var(--border) · border-radius 999px · font var(--f-mono)
+          <strong>Specs:</strong> Previous/Anterior y Next/Siguiente en pills · números en círculos · página actual rellena con var(--plum-2) · caption “Page 1 of 3” / “Página 1 de 3” · borde 1.5px solid var(--border) · border-radius 999px · font var(--f-mono)
         </div>
       </article>
     </section>
@@ -1317,7 +1287,7 @@
       });
     });
 
-    // Paginator pattern (same .wd-pager design as the Website design portfolio)
+    // Paginator component
     const patternPager = document.getElementById('patternPager');
     let patternPage = 1;
     const patternTotal = 3;
@@ -1325,7 +1295,7 @@
     function renderPatternPager() {
       if (!patternPager) return;
       const es = root.getAttribute('data-ui-lang') === 'es';
-      patternPager.setAttribute('aria-label', es ? 'Páginas de diseños web' : 'Website design pages');
+      patternPager.setAttribute('aria-label', es ? 'Páginas' : 'Pages');
       patternPager.querySelectorAll('[data-pattern-page]').forEach(btn => {
         const action = btn.getAttribute('data-pattern-page');
         if (action === 'prev') {

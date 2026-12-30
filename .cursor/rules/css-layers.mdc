@@ -1,0 +1,17 @@
+---
+description: Tres capas de CSS: componentes, plantilla general y home
+alwaysApply: true
+---
+
+# Capas de CSS
+
+Hay tres hojas. Cada regla va en una sola.
+
+- `componentes/componentes.css`: estilo de cada componente (botón, nota, tarjeta, timeline, filtro, paginador). Al crear un componente, su CSS específico se escribe aquí.
+- `assets/css/style.css`: grillas y plantillas generales (tokens, base, `.page`, `.gallery`, `.wd-grid`, topbar, secciones, footer).
+- `assets/css/site.css`: estilos específicos del home (grilla del hero, notas laterales, columnas, ajustes de esa página).
+
+Orden de carga: `style.css`, luego `componentes.css`, luego `site.css`.
+`site.css` se carga solo en el home. El catálogo carga `style.css` y `componentes.css`.
+Las rutas son relativas a la página (`componentes/componentes.css` desde la raíz, `../assets/css/style.css` desde `componentes/`).
+Los estilos de la página del catálogo (fichas de documentación, índice, muestras) viven al final de `componentes.css`.
