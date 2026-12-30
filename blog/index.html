@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es" data-ui-lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blog — Alejandra Zerdá</title>
+    <meta name="description" content="Artículos de Alejandra Zerdá sobre gestión de proyectos, desarrollo web y comunidades.">
+    <meta name="title-es" content="Blog — Alejandra Zerdá">
+    <meta name="description-es" content="Artículos de Alejandra Zerdá sobre gestión de proyectos, desarrollo web y comunidades.">
+    <meta name="author" content="Alejandra Zerdá Guzmán">
+    <meta property="og:title" content="Blog — Alejandra Zerdá">
+    <meta property="og:description" content="Artículos de Alejandra Zerdá sobre gestión de proyectos, desarrollo web y comunidades.">
+    <meta property="og:type" content="article">
+    <link rel="canonical" href="https://www.cangreja.dev/blog/">
+    <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+    <link rel="icon" href="../assets/img/favicon.ico">
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var lang = null;
+        var theme = null;
+        try {
+          var params = new URLSearchParams(location.search);
+          lang = params.get("lang");
+        } catch (e) {}
+        try {
+          lang = lang || localStorage.getItem("az-lang");
+          theme = localStorage.getItem("az-theme");
+        } catch (e) {}
+        if (lang !== "es" && lang !== "en") {
+          lang = /^es\b/i.test(navigator.language || "") ? "es" : "en";
+        }
+        root.setAttribute("data-ui-lang", lang);
+        root.setAttribute("lang", lang);
+        if (theme === "dark" || theme === "light") root.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <link rel="stylesheet" href="../assets/css/fonts.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/site.css">
+    <link rel="stylesheet" href="../assets/css/blog.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      <span data-lang="en">Skip to content</span><span data-lang="es">Saltar al contenido</span>
+    </a>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Alejandra Zerdá">
+        <img class="brand-icon" src="../assets/img/logo-cangreja.png" alt="Cangreja.dev" width="199" height="46">
+      </a>
+      <nav class="mainnav" id="mainnav" aria-label="Main">
+        <ul id="myMenu">
+          <li data-menuanchor="about"><a href="/#about"><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a></li>
+          <li data-menuanchor="services"><a href="/#services"><span data-lang="en">Services</span><span data-lang="es">Servicios</span></a></li>
+          <li data-menuanchor="process"><a href="/#process"><span data-lang="en">How I work</span><span data-lang="es">Cómo trabajo</span></a></li>
+          <li data-menuanchor="portfolio"><a href="/#portfolio"><span data-lang="en">Projects</span><span data-lang="es">Proyectos</span></a></li>
+          <li data-menuanchor="web-design"><a href="/#web-design"><span data-lang="en">Web design</span><span data-lang="es">Diseños web</span></a></li>
+          <li data-menuanchor="resume"><a href="/#resume"><span data-lang="en">Experience</span><span data-lang="es">Experiencia</span></a></li>
+          <li data-menuanchor="client"><a href="/#testimonial"><span data-lang="en">Recommendations</span><span data-lang="es">Recomendaciones</span></a></li>
+          <li data-menuanchor="blog"><a href="/blog/" class="active"><span data-lang="en">Blog</span><span data-lang="es">Blog</span></a></li>
+          <li data-menuanchor="contact"><a href="/#contact"><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a></li>
+        </ul>
+      </nav>
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language / Idioma">
+          <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        </button>
+        <a class="btn btn-primary btn-sm topbar-cta" href="/#contact">
+          ♥ <span data-lang="en">Let's talk</span><span data-lang="es">Hablemos</span>
+        </a>
+        <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-controls="mainnav" aria-expanded="false" aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="page blog-page">
+      <section class="block-section blog-index">
+        <h2>
+          <span data-lang="en">Blog</span><span data-lang="es">Blog</span>
+        </h2>
+        <p class="muted">
+          <span data-lang="en">Articles are written in Spanish.</span><span data-lang="es">Artículos, notas y recursos.</span>
+        </p>
+        <div class="wd-grid" data-blog-list="posts">
+            <article class="wd-card"><span class="wd-thumb"><img src="../assets/img/blog/Como-disene-un-bot-para-buscar-empleo.jpg" alt="Cómo diseñé un bot para buscar empleo (antes de escribir una sola línea de prompt)" loading="lazy"></span><span class="wd-body"><span class="wd-title">Cómo diseñé un bot para buscar empleo (antes de escribir una sola línea de prompt)</span><span class="wd-summary"><span data-lang="en">How I designed a bot that reviews job posts, adapts a résumé, and follows up on applications.</span><span data-lang="es">Cómo diseñé un bot que revisa vacantes, adapta la hoja de vida y hace seguimiento de las postulaciones.</span></span><span class="wd-cat"><span data-lang="en">Blog</span><span data-lang="es">Blog</span></span><a class="btn btn-sm wd-more" href="/blog/como-disene-un-bot-para-buscar-empleo-antes-de-escribir-una-sola-linea-de-prompt/"><span data-lang="en">Read more</span><span data-lang="es">Ver más</span></a></span></article>
+            <article class="wd-card"><span class="wd-thumb"><img src="../assets/img/blog/photo1719862977.jpeg" alt="Un Viaje por el eje cafetero y la sucursal del cielo." loading="lazy"></span><span class="wd-body"><span class="wd-title">Un Viaje por el eje cafetero y la sucursal del cielo.</span><span class="wd-summary"><span data-lang="en">A FLISOL tour through Armenia, Cali, and Pereira, sharing Ubuntu 24.04 and free software.</span><span data-lang="es">Un recorrido por Armenia, Cali y Pereira para hablar de Ubuntu 24.04 y software libre en FLISOL.</span></span><span class="wd-cat"><span data-lang="en">Blog</span><span data-lang="es">Blog</span></span><a class="btn btn-sm wd-more" href="/blog/un-viaje-por-el-eje-cafetero-y-la-sucursal-del-cielo/"><span data-lang="en">Read more</span><span data-lang="es">Ver más</span></a></span></article>
+            <article class="wd-card"><span class="wd-thumb"><img src="../assets/img/blog/S1-Mentorias-G-frontend.jpg" alt="Cómo construir tu propia ruta de aprendizaje en Frontend" loading="lazy"></span><span class="wd-body"><span class="wd-title">Cómo construir tu propia ruta de aprendizaje en Frontend</span><span class="wd-summary"><span data-lang="en">How to build a clear frontend learning path, focused on your goals instead of endless tutorials.</span><span data-lang="es">Cómo armar una ruta de aprendizaje en frontend, clara y enfocada en tus objetivos.</span></span><span class="wd-cat"><span data-lang="en">Blog</span><span data-lang="es">Blog</span></span><a class="btn btn-sm wd-more" href="/blog/ruta-de-aprendizaje/"><span data-lang="en">Read more</span><span data-lang="es">Ver más</span></a></span></article>
+            <article class="wd-card"><span class="wd-thumb"><img src="../assets/img/blog/desarrollo-web.jpg" alt="Todo lo que necesitas para avanzar" loading="lazy"></span><span class="wd-body"><span class="wd-title">Todo lo que necesitas para avanzar</span><span class="wd-summary"><span data-lang="en">Guides, templates, and tools for project management and digital transformation.</span><span data-lang="es">Guías, plantillas y herramientas para avanzar en gestión de proyectos y transformación digital.</span></span><span class="wd-cat"><span data-lang="en">Blog</span><span data-lang="es">Blog</span></span><a class="btn btn-sm wd-more" href="/blog/recursos/"><span data-lang="en">Read more</span><span data-lang="es">Ver más</span></a></span></article>
+            <article class="wd-card"><span class="wd-thumb g2" aria-hidden="true">📄</span><span class="wd-body"><span class="wd-title">Publicaciones y participaciones</span><span class="wd-summary"><span data-lang="en">Podcasts, articles, and talks about women in tech, free software, and remote work.</span><span data-lang="es">Podcasts, artículos y charlas sobre mujeres en tecnología, software libre y teletrabajo.</span></span><span class="wd-cat"><span data-lang="en">Blog</span><span data-lang="es">Blog</span></span><a class="btn btn-sm wd-more" href="/blog/publicaciones-y-participaciones/"><span data-lang="en">Read more</span><span data-lang="es">Ver más</span></a></span></article>
+            <article class="wd-card"><span class="wd-thumb"><img src="../assets/img/blog/drupal-actualizacion.jpeg" alt="Pasar un proyecto de drupal-composer a drupal-recomended" loading="lazy"></span><span class="wd-body"><span class="wd-title">Pasar un proyecto de drupal-composer a drupal-recomended</span><span class="wd-summary"><span data-lang="en">Steps to move a Drupal project from drupal-composer to drupal/core-recommended.</span><span data-lang="es">Pasos para migrar un proyecto Drupal de drupal-composer a drupal/core-recommended.</span></span><span class="wd-cat"><span data-lang="en">Web development</span><span data-lang="es">Desarrollo web</span></span><a class="btn btn-sm wd-more" href="/blog/pasar-un-proyecto-de-drupal-composer-a-drupal-recomended/"><span data-lang="en">Read more</span><span data-lang="es">Ver más</span></a></span></article>
+            <article class="wd-card"><span class="wd-thumb"><img src="../assets/img/blog/drupal-actualizacion.jpeg" alt="Actualización de core de Drupal 8 con Composer" loading="lazy"></span><span class="wd-body"><span class="wd-title">Actualización de core de Drupal 8 con Composer</span><span class="wd-summary"><span data-lang="en">How to update Drupal 8 core with Composer and Drush, after backing up the site.</span><span data-lang="es">Cómo actualizar el core de Drupal 8 con Composer y Drush, después de respaldar el sitio.</span></span><span class="wd-cat"><span data-lang="en">Web development</span><span data-lang="es">Desarrollo web</span></span><a class="btn btn-sm wd-more" href="/blog/actualizacion-core-drupal-composer/"><span data-lang="en">Read more</span><span data-lang="es">Ver más</span></a></span></article>
+            <article class="wd-card"><span class="wd-thumb"><img src="../assets/img/blog/drupal-actualizacion.jpeg" alt="Actualizar el core de Drupal 7 usando file patch" loading="lazy"></span><span class="wd-body"><span class="wd-title">Actualizar el core de Drupal 7 usando file patch</span><span class="wd-summary"><span data-lang="en">How to update Drupal 7 core with a patch file and common command-line tools.</span><span data-lang="es">Cómo actualizar el core de Drupal 7 con un archivo patch y comandos habituales.</span></span><span class="wd-cat"><span data-lang="en">Web development</span><span data-lang="es">Desarrollo web</span></span><a class="btn btn-sm wd-more" href="/blog/actualizacion-del-core-de-drupal-7/"><span data-lang="en">Read more</span><span data-lang="es">Ver más</span></a></span></article>
+            <article class="wd-card"><span class="wd-thumb"><img src="../assets/img/blog/domenico-loia-364221-unsplash.jpg" alt="¿Cómo trabajar desde casa y no morir en el intento?" loading="lazy"></span><span class="wd-body"><span class="wd-title">¿Cómo trabajar desde casa y no morir en el intento?</span><span class="wd-summary"><span data-lang="en">A personal take on remote work: the difficulties, and a method for working from home.</span><span data-lang="es">Experiencia, dificultades y una metodología para trabajar desde casa.</span></span><span class="wd-cat"><span data-lang="en">Blog</span><span data-lang="es">Blog</span></span><a class="btn btn-sm wd-more" href="/blog/que-es-el-teletrabajo/"><span data-lang="en">Read more</span><span data-lang="es">Ver más</span></a></span></article>
+            <article class="wd-card"><span class="wd-thumb"><img src="../assets/img/blog/diseno-web-1.png" alt="Diseño web VS Desarrollo Web" loading="lazy"></span><span class="wd-body"><span class="wd-title">Diseño web VS Desarrollo Web</span><span class="wd-summary"><span data-lang="en">How web design and web development differ, and why the two roles complement each other.</span><span data-lang="es">En qué se diferencian el diseño web y el desarrollo web, y por qué se complementan.</span></span><span class="wd-cat"><span data-lang="en">Blog</span><span data-lang="es">Blog</span></span><a class="btn btn-sm wd-more" href="/blog/diferencias-entre-diseno-web-y-desarrollo-web/"><span data-lang="en">Read more</span><span data-lang="es">Ver más</span></a></span></article>
+            <article class="wd-card"><span class="wd-thumb"><img src="../assets/img/blog/tech-sister-300x300.jpg" alt="Geek Girls también es Software Libre" loading="lazy"></span><span class="wd-body"><span class="wd-title">Geek Girls también es Software Libre</span><span class="wd-summary"><span data-lang="en">How Geek Girls LatAm joined FLISOL 2018 to share free software with the community.</span><span data-lang="es">Cómo Geek Girls LatAm se sumó a FLISOL 2018 para compartir software libre con la comunidad.</span></span><span class="wd-cat"><span data-lang="en">Blog</span><span data-lang="es">Blog</span></span><a class="btn btn-sm wd-more" href="/blog/geek-girls-tambien-es-software-libre/"><span data-lang="en">Read more</span><span data-lang="es">Ver más</span></a></span></article>
+        </div>
+        <nav class="wd-pager" id="blogPager" hidden aria-label="Blog pages">
+          <button type="button" class="wd-pager-btn" data-blog-page="prev" disabled>
+            <span data-lang="en">Previous</span><span data-lang="es">Anterior</span>
+          </button>
+          <div class="wd-pager-pages" data-blog-pages></div>
+          <button type="button" class="wd-pager-btn" data-blog-page="next">
+            <span data-lang="en">Next</span><span data-lang="es">Siguiente</span>
+          </button>
+          <p class="wd-pager-status" data-blog-status aria-live="polite"></p>
+        </nav>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="page">
+        <p class="footer-quote">
+          <span data-lang="en">“It's not about the tools you use, but what you create with them.”</span><span data-lang="es">“No se trata de las herramientas que usas, sino de lo que creas con ellas.”</span>
+        </p>
+        <div class="footer-row">
+          <a href="/"><img class="footer-logo" src="../assets/img/logo-cangreja.png" alt="Cangreja.dev" width="234" height="54"></a>
+          <p>© 2026 Alejandra Zerdá Guzmán</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/js/site.js"></script>
+  </body>
+</html>

@@ -291,7 +291,10 @@
   if ("IntersectionObserver" in window && tocLinks.length) {
     var byId = {};
     tocLinks.forEach(function (a) {
-      byId[(a.getAttribute("href") || "").slice(1)] = a;
+      var href = a.getAttribute("href") || "";
+      var hash = href.indexOf("#");
+      if (hash === -1) return;
+      byId[href.slice(hash + 1)] = a;
     });
     var obs = new IntersectionObserver(
       function (entries) {
@@ -313,6 +316,109 @@
   }
 
   applyLang(currentLang(), false);
+
+  /* ---------- Blog listing pagination (same pager as the web design gallery) ---------- */
+  (function () {
+    var PAGE_SIZE = 8;
+    var grid = document.querySelector('[data-blog-list="posts"]');
+    var pager = document.getElementById("blogPager");
+    if (!grid || !pager) return;
+
+    var currentPage = 1;
+    try {
+      var requested = parseInt(new URLSearchParams(location.search).get("page") || "1", 10);
+      if (requested > 0) currentPage = requested;
+    } catch (e) {}
+    var pagesEl = pager.querySelector("[data-blog-pages]");
+    var statusEl = pager.querySelector("[data-blog-status]");
+    var prevBtn = pager.querySelector('[data-blog-page="prev"]');
+    var nextBtn = pager.querySelector('[data-blog-page="next"]');
+
+    function cards() {
+      return Array.prototype.slice.call(grid.querySelectorAll(".wd-card"));
+    }
+
+    function renderPager(totalPages) {
+      if (!pagesEl) return;
+      if (totalPages <= 1) {
+        pager.hidden = true;
+        pagesEl.innerHTML = "";
+        if (statusEl) statusEl.textContent = "";
+        return;
+      }
+      pager.hidden = false;
+      pagesEl.innerHTML = "";
+      for (var i = 1; i <= totalPages; i++) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "wd-pager-btn" + (i === currentPage ? " active" : "");
+        btn.setAttribute("data-blog-page", String(i));
+        btn.setAttribute("aria-label", (currentLang() === "es" ? "Página " : "Page ") + i);
+        if (i === currentPage) btn.setAttribute("aria-current", "page");
+        btn.textContent = String(i);
+        pagesEl.appendChild(btn);
+      }
+      if (prevBtn) prevBtn.disabled = currentPage <= 1;
+      if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+      if (statusEl) {
+        statusEl.innerHTML =
+          '<span data-lang="en">Page ' + currentPage + " of " + totalPages + "</span>" +
+          '<span data-lang="es">Página ' + currentPage + " de " + totalPages + "</span>";
+      }
+    }
+
+    function renderPage(scroll) {
+      var list = cards();
+      var totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE) || 1);
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+      var start = (currentPage - 1) * PAGE_SIZE;
+      var end = start + PAGE_SIZE;
+      list.forEach(function (card, index) {
+        card.classList.toggle("is-offpage", index < start || index >= end);
+      });
+      renderPager(list.length > PAGE_SIZE ? totalPages : 1);
+      if (scroll) {
+        var section = document.querySelector(".blog-index");
+        if (section) {
+          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          section.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        }
+      }
+    }
+
+    pager.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-blog-page]");
+      if (!btn || btn.disabled) return;
+      var totalPages = Math.max(1, Math.ceil(cards().length / PAGE_SIZE));
+      var action = btn.getAttribute("data-blog-page");
+      var next = currentPage;
+      if (action === "prev") next = currentPage - 1;
+      else if (action === "next") next = currentPage + 1;
+      else next = parseInt(action, 10);
+      if (!next || next === currentPage || next < 1 || next > totalPages) return;
+      currentPage = next;
+      try {
+        var url = new URL(location.href);
+        if (currentPage > 1) url.searchParams.set("page", String(currentPage));
+        else url.searchParams.delete("page");
+        history.replaceState(null, "", url);
+      } catch (e) {}
+      renderPage(true);
+    });
+
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        pager.setAttribute(
+          "aria-label",
+          currentLang() === "es" ? "Páginas del blog" : "Blog pages"
+        );
+        renderPager(cards().length > PAGE_SIZE ? Math.ceil(cards().length / PAGE_SIZE) : 1);
+      });
+    });
+
+    renderPage(false);
+  })();
 
 
   /* ---------- Web design gallery filter + pagination ---------- */

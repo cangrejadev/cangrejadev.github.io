@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es" data-ui-lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Geek Girls también es Software Libre — Alejandra Zerdá</title>
+    <meta name="description" content="La Región Latina desde el año 2005 celebra el Festival Latinoamericano de Instalación de Software Libre FLISOL, en la versión 2018 Geek Girls LatAm se vinculó…">
+    <meta name="title-es" content="Geek Girls también es Software Libre — Alejandra Zerdá">
+    <meta name="description-es" content="La Región Latina desde el año 2005 celebra el Festival Latinoamericano de Instalación de Software Libre FLISOL, en la versión 2018 Geek Girls LatAm se vinculó…">
+    <meta name="author" content="Alejandra Zerdá Guzmán">
+    <meta property="og:title" content="Geek Girls también es Software Libre — Alejandra Zerdá">
+    <meta property="og:description" content="La Región Latina desde el año 2005 celebra el Festival Latinoamericano de Instalación de Software Libre FLISOL, en la versión 2018 Geek Girls LatAm se vinculó…">
+    <meta property="og:type" content="article">
+    <link rel="canonical" href="https://www.cangreja.dev/blog/geek-girls-tambien-es-software-libre/">
+    <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+    <link rel="icon" href="../../assets/img/favicon.ico">
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var lang = null;
+        var theme = null;
+        try {
+          var params = new URLSearchParams(location.search);
+          lang = params.get("lang");
+        } catch (e) {}
+        try {
+          lang = lang || localStorage.getItem("az-lang");
+          theme = localStorage.getItem("az-theme");
+        } catch (e) {}
+        if (lang !== "es" && lang !== "en") {
+          lang = /^es\b/i.test(navigator.language || "") ? "es" : "en";
+        }
+        root.setAttribute("data-ui-lang", lang);
+        root.setAttribute("lang", lang);
+        if (theme === "dark" || theme === "light") root.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/css/fonts.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/site.css">
+    <link rel="stylesheet" href="../../assets/css/blog.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      <span data-lang="en">Skip to content</span><span data-lang="es">Saltar al contenido</span>
+    </a>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Alejandra Zerdá">
+        <img class="brand-icon" src="../../assets/img/logo-cangreja.png" alt="Cangreja.dev" width="199" height="46">
+      </a>
+      <nav class="mainnav" id="mainnav" aria-label="Main">
+        <ul id="myMenu">
+          <li data-menuanchor="about"><a href="/#about"><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a></li>
+          <li data-menuanchor="services"><a href="/#services"><span data-lang="en">Services</span><span data-lang="es">Servicios</span></a></li>
+          <li data-menuanchor="process"><a href="/#process"><span data-lang="en">How I work</span><span data-lang="es">Cómo trabajo</span></a></li>
+          <li data-menuanchor="portfolio"><a href="/#portfolio"><span data-lang="en">Projects</span><span data-lang="es">Proyectos</span></a></li>
+          <li data-menuanchor="web-design"><a href="/#web-design"><span data-lang="en">Web design</span><span data-lang="es">Diseños web</span></a></li>
+          <li data-menuanchor="resume"><a href="/#resume"><span data-lang="en">Experience</span><span data-lang="es">Experiencia</span></a></li>
+          <li data-menuanchor="client"><a href="/#testimonial"><span data-lang="en">Recommendations</span><span data-lang="es">Recomendaciones</span></a></li>
+          <li data-menuanchor="blog"><a href="/blog/"><span data-lang="en">Blog</span><span data-lang="es">Blog</span></a></li>
+          <li data-menuanchor="contact"><a href="/#contact"><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a></li>
+        </ul>
+      </nav>
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language / Idioma">
+          <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        </button>
+        <a class="btn btn-primary btn-sm topbar-cta" href="/#contact">
+          ♥ <span data-lang="en">Let's talk</span><span data-lang="es">Hablemos</span>
+        </a>
+        <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-controls="mainnav" aria-expanded="false" aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="page blog-page">
+      <p class="post-back"><a class="text-link" href="/blog/"><span data-lang="en">← All articles</span><span data-lang="es">← Todos los artículos</span></a></p>
+      <article class="post">
+        <header class="post-header">
+          <p class="muted"><span data-lang="en">Article</span><span data-lang="es">Artículo</span></p>
+          <h1>Geek Girls también es Software Libre</h1>
+          <p class="post-meta">
+            <span>Alejandra Zerdá</span>
+            <time class="b-date" datetime="2018-04-19">2018-04-19</time>
+          </p>
+          <p class="chips post-chips"><span>Blog</span><span>FLISOL</span><span>Geek Girls</span><span>GNU/LINUX</span><span>Linux</span><span>Mozilla</span><span>Software Libre</span></p>
+        </header>
+        
+        <div class="post-body">
+<p><strong>La Región Latina desde el año 2005 celebra el Festival Latinoamericano de Instalación de Software Libre FLISOL, en la versión 2018 Geek Girls LatAm se vinculó activamente a la celebración.</strong></p>
+<p><img decoding="async" class=" wp-image-208760 alignleft" src="../../assets/img/blog/tech-sister-300x300.jpg" alt="" width="310" height="310" /><a href="https://www.linkedin.com/in/ana-belisa-martinez-escudero-b2760511b/">Ana Belisa Martínez</a>, Diana Reyes y <a href="https://www.linkedin.com/in/aleja533/">Alejandra Zerda</a> fueron las Tech Sisters (título usado por las mujeres de nuestra hermandad de tecnología que tienen conocimientos técnicos y tecnológicos) que representaron la comunidad del Corazón Púrpura en el encuentro Latinoamericano de Software Libre FLISOL (Bogotá) el pasado 28 de Abril. Las 3 lideraron el Foro Abierto «EL GEN REPETIDO DEL SOFTWARE» para hablar de sus experiencias como desarrolladoras de tecnología y sus inquietudes por la expansión y apropiación en más mujeres de la Cultura Libre.</p>
+<hr />
+<h4><strong>LOGROS Y CONEXIONES</strong></h4>
+<p><strong>&#8211; Geek Girls LatAm inicia la conformación de una alianza estratégica con la comunidad de Mozilla en Colombia y Gnome</strong>, para juntos fortalecer la participación de la Mujer en estos espacios, y facilitarl el acceso al conocimiento técnico a  aquellas que desean incursionar en la industria TI.</p>
+<p>&#8211; Próximamente se dará inicio a cursos en tecnologías y lenguajes emergentes abanderados por la comunidad de Mozilla  y Gnome desde la Academia Tecnológica de Geek Girls. #GGLTechAcademy</p>
+<p>
+		
+		<div id='gallery-1' class='gallery galleryid-206660 gallery-columns-3 gallery-size-thumbnail'><dl class='gallery-item'>
+			<dt class='gallery-icon landscape'>
+				<a href="../../assets/img/blog/Db40kRmW4AAthIS-150x150.jpg"><img decoding="async" width="150" height="150" src="../../assets/img/blog/Db40kRmW4AAthIS-150x150.jpg" class="attachment-thumbnail size-thumbnail" alt="" srcset="../../assets/img/blog/Db40kRmW4AAthIS-150x150.jpg 150w, ../../assets/img/blog/Db40kRmW4AAthIS-300x300.jpg 300w, ../../assets/img/blog/Db40kRmW4AAthIS-100x100.jpg 100w" sizes="(max-width: 150px) 100vw, 150px" /></a>
+			</dt></dl><dl class='gallery-item'>
+			<dt class='gallery-icon landscape'>
+				<a href="../../assets/img/blog/Db5wNYbWAAI0sri.jpglarge-150x150.jpeg"><img decoding="async" width="150" height="150" src="../../assets/img/blog/Db5wNYbWAAI0sri.jpglarge-150x150.jpeg" class="attachment-thumbnail size-thumbnail" alt="" srcset="../../assets/img/blog/Db5wNYbWAAI0sri.jpglarge-150x150.jpeg 150w, ../../assets/img/blog/Db5wNYbWAAI0sri.jpglarge-300x300.jpeg 300w, ../../assets/img/blog/Db5wNYbWAAI0sri.jpglarge-100x100.jpeg 100w" sizes="(max-width: 150px) 100vw, 150px" /></a>
+			</dt></dl><dl class='gallery-item'>
+			<dt class='gallery-icon landscape'>
+				<a href="../../assets/img/blog/Db5Lc3lXUAEDKjX.jpglarge-150x150.jpeg"><img decoding="async" width="150" height="150" src="../../assets/img/blog/Db5Lc3lXUAEDKjX.jpglarge-150x150.jpeg" class="attachment-thumbnail size-thumbnail" alt="" srcset="../../assets/img/blog/Db5Lc3lXUAEDKjX.jpglarge-150x150.jpeg 150w, ../../assets/img/blog/Db5Lc3lXUAEDKjX.jpglarge-300x300.jpeg 300w, ../../assets/img/blog/Db5Lc3lXUAEDKjX.jpglarge-100x100.jpeg 100w" sizes="(max-width: 150px) 100vw, 150px" /></a>
+			</dt></dl><br style="clear: both" />
+		</div>
+</p>
+<p><strong>&#8211; Conexión con los emprendedores y nuevos GGLFriends de la Startup Estudialo.co</strong>, que desde Neiva tienen una propuesta que permite mediante una guía vocacional orientar a los jóvenes sobre la oferta educativa a la que pueden tener acceso.</p>
+<p><strong>&#8211; ¡Geek Girls LatAm rumbo a Neiva!</strong> Junto con Estudialo.co estaremos participando en su proyecto de emprendimiento de impacto social y educativo, en la ciudad de Neiva el próximo 8 de Junio.</p>
+<p>
+		
+		<div id='gallery-2' class='gallery galleryid-206660 gallery-columns-3 gallery-size-thumbnail'><dl class='gallery-item'>
+			<dt class='gallery-icon landscape'>
+				<a href="../../assets/img/blog/photo_2018-05-09_12-55-56-150x150.jpg"><img decoding="async" width="150" height="150" src="../../assets/img/blog/photo_2018-05-09_12-55-56-150x150.jpg" class="attachment-thumbnail size-thumbnail" alt="" srcset="../../assets/img/blog/photo_2018-05-09_12-55-56-150x150.jpg 150w, ../../assets/img/blog/photo_2018-05-09_12-55-56-300x300.jpg 300w, ../../assets/img/blog/photo_2018-05-09_12-55-56-100x100.jpg 100w" sizes="(max-width: 150px) 100vw, 150px" /></a>
+			</dt></dl><dl class='gallery-item'>
+			<dt class='gallery-icon landscape'>
+				<a href="../../assets/img/blog/1-1-150x150.png"><img decoding="async" width="150" height="150" src="../../assets/img/blog/1-1-150x150.png" class="attachment-thumbnail size-thumbnail" alt="" srcset="../../assets/img/blog/1-1-150x150.png 150w, ../../assets/img/blog/1-1-300x300.png 300w, ../../assets/img/blog/1-1-100x100.png 100w" sizes="(max-width: 150px) 100vw, 150px" /></a>
+			</dt></dl><dl class='gallery-item'>
+			<dt class='gallery-icon landscape'>
+				<a href="../../assets/img/blog/Db47OURWkAAVXO7.jpglarge-e1525886999778-150x150.jpeg"><img decoding="async" width="150" height="150" src="../../assets/img/blog/Db47OURWkAAVXO7.jpglarge-e1525886999778-150x150.jpeg" class="attachment-thumbnail size-thumbnail" alt="" srcset="../../assets/img/blog/Db47OURWkAAVXO7.jpglarge-e1525886999778-150x150.jpeg 150w, ../../assets/img/blog/Db47OURWkAAVXO7.jpglarge-e1525886999778-300x300.jpeg 300w, ../../assets/img/blog/Db47OURWkAAVXO7.jpglarge-e1525886999778-100x100.jpeg 100w" sizes="(max-width: 150px) 100vw, 150px" /></a>
+			</dt></dl><br style="clear: both" />
+		</div>
+</p>
+<blockquote><p>Seguimos empoderando a más Mujeres en Tecnología, juntos construimos un mundo de igualdad y oportunidades.</p></blockquote>
+<hr />
+<h4>SOBRE EL FLISOL BOGOTÁ</h4>
+<p><img decoding="async" class="wp-image-208764 size-medium alignright" src="../../assets/img/blog/FLISoL-2015-300x134.png" alt="" width="300" height="134" />FLISOL es el evento mas grande de difusión de Software Libre, cando a conocer la filosofía, alcances, avances y desarrollos actuales. Este año se realizo la décimo cuarta versión del FLISOL en Bogotá con más de 90 actividades como charlas, talleres, paneles, cultura libre y más. 1600 personas aproximadamente hicieron farte de esta Fiesta de Cultura, Internet y Libertad donde Geek Girls LatAm estuvo presente.</p>
+
+        </div>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="page">
+        <p class="footer-quote">
+          <span data-lang="en">“It's not about the tools you use, but what you create with them.”</span><span data-lang="es">“No se trata de las herramientas que usas, sino de lo que creas con ellas.”</span>
+        </p>
+        <div class="footer-row">
+          <a href="/"><img class="footer-logo" src="../../assets/img/logo-cangreja.png" alt="Cangreja.dev" width="234" height="54"></a>
+          <p>© 2026 Alejandra Zerdá Guzmán</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../../assets/js/site.js"></script>
+  </body>
+</html>

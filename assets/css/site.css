@@ -316,6 +316,9 @@ html[data-ui-lang="es"] [data-lang="en"] {
     background: #0f2d36;
     border-color: rgba(94, 197, 219, 0.35);
   }
+  :root:not([data-theme="light"]) .note-pink blockquote {
+    color: #ffffff;
+  }
 }
 
 :root[data-theme="dark"] .note-dark {
@@ -345,4 +348,7 @@ html[data-ui-lang="es"] [data-lang="en"] {
 :root[data-theme="dark"] .note-pink {
   background: #0f2d36;
   border-color: rgba(94, 197, 219, 0.35);
+}
+:root[data-theme="dark"] .note-pink blockquote {
+  color: #ffffff;
 }

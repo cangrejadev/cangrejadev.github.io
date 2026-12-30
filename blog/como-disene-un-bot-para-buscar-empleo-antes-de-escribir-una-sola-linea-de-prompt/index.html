@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es" data-ui-lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cómo diseñé un bot para buscar empleo (antes de escribir una sola línea de prompt) — Alejandra Zerdá</title>
+    <meta name="description" content="Buscar trabajo cansa. Y no lo digo por las entrevistas: lo que agota es todo lo que pasa antes. Abrir veinte pestañas, leer la vacante, ver si de verdad encajo…">
+    <meta name="title-es" content="Cómo diseñé un bot para buscar empleo (antes de escribir una sola línea de prompt) — Alejandra Zerdá">
+    <meta name="description-es" content="Buscar trabajo cansa. Y no lo digo por las entrevistas: lo que agota es todo lo que pasa antes. Abrir veinte pestañas, leer la vacante, ver si de verdad encajo…">
+    <meta name="author" content="Alejandra Zerdá Guzmán">
+    <meta property="og:title" content="Cómo diseñé un bot para buscar empleo (antes de escribir una sola línea de prompt) — Alejandra Zerdá">
+    <meta property="og:description" content="Buscar trabajo cansa. Y no lo digo por las entrevistas: lo que agota es todo lo que pasa antes. Abrir veinte pestañas, leer la vacante, ver si de verdad encajo…">
+    <meta property="og:type" content="article">
+    <link rel="canonical" href="https://www.cangreja.dev/blog/como-disene-un-bot-para-buscar-empleo-antes-de-escribir-una-sola-linea-de-prompt/">
+    <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+    <link rel="icon" href="../../assets/img/favicon.ico">
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var lang = null;
+        var theme = null;
+        try {
+          var params = new URLSearchParams(location.search);
+          lang = params.get("lang");
+        } catch (e) {}
+        try {
+          lang = lang || localStorage.getItem("az-lang");
+          theme = localStorage.getItem("az-theme");
+        } catch (e) {}
+        if (lang !== "es" && lang !== "en") {
+          lang = /^es\b/i.test(navigator.language || "") ? "es" : "en";
+        }
+        root.setAttribute("data-ui-lang", lang);
+        root.setAttribute("lang", lang);
+        if (theme === "dark" || theme === "light") root.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/css/fonts.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/site.css">
+    <link rel="stylesheet" href="../../assets/css/blog.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      <span data-lang="en">Skip to content</span><span data-lang="es">Saltar al contenido</span>
+    </a>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Alejandra Zerdá">
+        <img class="brand-icon" src="../../assets/img/logo-cangreja.png" alt="Cangreja.dev" width="199" height="46">
+      </a>
+      <nav class="mainnav" id="mainnav" aria-label="Main">
+        <ul id="myMenu">
+          <li data-menuanchor="about"><a href="/#about"><span data-lang="en">About me</span><span data-lang="es">Sobre mí</span></a></li>
+          <li data-menuanchor="services"><a href="/#services"><span data-lang="en">Services</span><span data-lang="es">Servicios</span></a></li>
+          <li data-menuanchor="process"><a href="/#process"><span data-lang="en">How I work</span><span data-lang="es">Cómo trabajo</span></a></li>
+          <li data-menuanchor="portfolio"><a href="/#portfolio"><span data-lang="en">Projects</span><span data-lang="es">Proyectos</span></a></li>
+          <li data-menuanchor="web-design"><a href="/#web-design"><span data-lang="en">Web design</span><span data-lang="es">Diseños web</span></a></li>
+          <li data-menuanchor="resume"><a href="/#resume"><span data-lang="en">Experience</span><span data-lang="es">Experiencia</span></a></li>
+          <li data-menuanchor="client"><a href="/#testimonial"><span data-lang="en">Recommendations</span><span data-lang="es">Recomendaciones</span></a></li>
+          <li data-menuanchor="blog"><a href="/blog/"><span data-lang="en">Blog</span><span data-lang="es">Blog</span></a></li>
+          <li data-menuanchor="contact"><a href="/#contact"><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a></li>
+        </ul>
+      </nav>
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language / Idioma">
+          <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        </button>
+        <a class="btn btn-primary btn-sm topbar-cta" href="/#contact">
+          ♥ <span data-lang="en">Let's talk</span><span data-lang="es">Hablemos</span>
+        </a>
+        <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-controls="mainnav" aria-expanded="false" aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="page blog-page">
+      <p class="post-back"><a class="text-link" href="/blog/"><span data-lang="en">← All articles</span><span data-lang="es">← Todos los artículos</span></a></p>
+      <article class="post">
+        <header class="post-header">
+          <p class="muted"><span data-lang="en">Article</span><span data-lang="es">Artículo</span></p>
+          <h1>Cómo diseñé un bot para buscar empleo (antes de escribir una sola línea de prompt)</h1>
+          <p class="post-meta">
+            <span>Alejandra Zerdá</span>
+            <time class="b-date" datetime="2026-10-29">2026-10-29</time>
+          </p>
+          <p class="chips post-chips"><span>Sin categoría</span></p>
+        </header>
+        <figure class="post-featured"><img src="../../assets/img/blog/Como-disene-un-bot-para-buscar-empleo.jpg" alt="Cómo diseñé un bot para buscar empleo (antes de escribir una sola línea de prompt)"></figure>
+        <div class="post-body">
+
+<p class="wp-block-paragraph">Buscar trabajo cansa. Y no lo digo por las entrevistas: lo que agota es todo lo que pasa antes. Abrir veinte pestañas, leer la vacante, ver si de verdad encajo, adaptar la hoja de vida, escribir la carta, llenar el formulario número mil y acordarme de hacer seguimiento.</p>
+
+
+
+<p class="wp-block-paragraph">Pues resulta y acontece que hace unos días aprendí a usar Grok Bot, y en vez de pedirle consejos como a cualquier chat, le armé un bot que hace ese trabajo conmigo. Ya conté por encima que existe. Aquí quiero contar lo que no cabe en un post: cómo lo pensé, cómo lo construí y en qué se equivocó (y en qué me equivoqué yo).</p>
+
+
+
+<h2 class="wp-block-heading">El problema</h2>
+
+
+
+<p class="wp-block-paragraph">El problema no era que no supiera buscar trabajo. Era que el proceso es repetitivo y se come la energía que debería ir a las entrevistas y a prepararme bien.</p>
+
+
+
+<p class="wp-block-paragraph">Cada postulación tiene la misma forma: buscar, filtrar, adaptar documentos, postular y registrar. Cinco pasos que hacía a mano, una y otra vez, con el riesgo de mandar un CV que no tocaba o de olvidar una vacante a la que ya le había escrito.</p>
+
+
+
+<p class="wp-block-paragraph">Y como PM, cuando veo un proceso repetitivo, me dan ganas de diseñarlo.</p>
+
+
+
+<h2 class="wp-block-heading">Cómo lo pensé como PM antes de escribir el prompt</h2>
+
+
+
+<p class="wp-block-paragraph">Lo primero que hice no fue abrir la herramienta. Fue escribir cómo lo hago yo. Si no tengo claro mi propio proceso, ningún prompt va a hacer magia.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>1. Mapear el flujo.</strong>&nbsp;Lo dividí en cinco pasos: encontrar la vacante, evaluar si encaja con mi perfil, preparar los documentos, llenar el formulario y dejar todo registrado para hacer seguimiento.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>2. Definir entradas y salidas.</strong>&nbsp;Las entradas eran mi hoja de vida maestra, mi portafolio y mis criterios. Las salidas, por cada vacante: una tabla comparativa, una evaluación de encaje con las brechas, un registro en mi base de Notion, un kit de postulación (CV optimizado para ATS, carta de presentación y correo, en el idioma de la vacante) y una fecha de seguimiento. Le puse nombre a eso: el «acabado». Si no está todo, no está terminado.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>3. Poner criterios medibles.</strong>&nbsp;Le pedí vacantes activas y verificables con mínimo 90 % de compatibilidad demostrable con mi CV, y le di una rúbrica que puntúa por categoría: responsabilidades, habilidades técnicas, experiencia, liderazgo e idiomas. Además puse filtros que no se negocian, sin importar el puntaje: 100 % remoto, que se pueda aplicar desde Colombia, un mínimo salarial y las habilidades indispensables.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>4. Definir estados.</strong>&nbsp;Igual que en cualquier tablero de proyecto: Por revisar, Documentos preparados, Aplicada, En seguimiento, Entrevista, Oferta, Rechazada y Descartada. Si una vacante no tiene la información esencial, por ejemplo el salario, no se aprueba: queda «pendiente de verificación».</p>
+
+
+
+<p class="wp-block-paragraph"><strong>5. Decidir qué NO se automatiza.</strong>&nbsp;Esta fue la parte más importante. Escribí reglas explícitas:</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">No inventes competencias, certificaciones ni experiencias para mejorar mi porcentaje de compatibilidad. Nunca envíes una postulación sin mi autorización. No marques una vacante como aplicada sin mi confirmación.</p>
+</blockquote>
+
+
+
+<p class="wp-block-paragraph">El bot busca, evalúa, prepara y llena. Yo reviso y apruebo. El criterio es mío.</p>
+
+
+
+<p class="wp-block-paragraph">Con eso armé el prompt por secciones (misión, accesos, reglas, criterio de «acabado») en vez de un párrafo largo de deseos. Venía aprendiendo a darles a los asistentes rol, contexto y acción, y esto fue llevar esa idea a un proceso completo.</p>
+
+
+
+<h2 class="wp-block-heading">Cómo lo construí</h2>
+
+
+
+<p class="wp-block-paragraph"><strong>Accesos primero.</strong>&nbsp;Conecté mi Google Drive, donde están mis hojas de vida, y Notion, donde llevo el seguimiento de postulaciones. Le di acceso a portales de empleo, LinkedIn y páginas de empresas, y a mi portafolio.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Ordenar la casa.</strong>&nbsp;Lo primero que hizo fue revisar mis CVs en Drive y escoger uno como maestro. Ahí encontró 11 inconsistencias entre versiones: años de experiencia que no coincidían, un «framework PMP» que se podía leer como certificación, un nivel de inglés más alto que el real, herramientas que no podía demostrar y hasta mi apellido con y sin tilde. Me dio pena y me sirvió muchísimo.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>La primera búsqueda.</strong>&nbsp;Revisó en detalle unas 46 vacantes y aprobó cero. Dejó dos «pendientes de verificación» porque no publicaban salario. ¿Funcionó mal? No: hizo exactamente lo que le pedí. Lo que estaba muy estricto era mi criterio, así que ampliamos la búsqueda.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Preguntas en vez de suposiciones.</strong>&nbsp;Cuando una vacante pedía algo que no estaba claro en mi CV, el bot me preguntaba: «¿has usado Confluence?», «¿has trabajado con equipos offshore?». Con mis respuestas reales recalculaba el encaje (una pasó de 90 % a 94 %) y guardaba la respuesta en memoria para no volver a preguntar.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Documentos por vacante.</strong>&nbsp;Para cada vacante aprobada crea una carpeta en mi Drive con el CV y la carta en Word y PDF, y el correo en un Google Doc. En Notion la deja en «Pendiente Aprobación» con los enlaces. El CV se mantiene en dos páginas.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>El formulario, con freno de mano.</strong>&nbsp;Esta es la parte que más me emociona: el bot abre el formulario de la empresa en un navegador y lo llena, pero se detiene antes de enviar. Me muestra cada campo con su respuesta, yo apruebo y entonces envía. Una vez dejó en blanco a propósito el campo de salario para preguntarme. Después guarda el mensaje de confirmación, marca la vacante como postulada en Notion y programa el seguimiento a los 7 días.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Recordatorios.</strong>&nbsp;Cuando algo queda para otro día, deja un recordatorio programado (por ejemplo, un lunes a las 9 a. m.) que revisa si la vacante sigue abierta y me deja todo listo. No envía nada solo.</p>
+
+
+
+<h2 class="wp-block-heading">Lo que no funcionó (y lo que aprendí)</h2>
+
+
+
+<p class="wp-block-paragraph"><strong>Se inventó un logro.</strong>&nbsp;En un documento escribió que yo había rescatado un proyecto que nunca rescaté. Justo lo que la regla prohibía. La solución no fue regañarlo más fuerte en el prompt sino darle una fuente de verdad: un archivo con mis logros oficiales en formato STAR y la regla de usar solo esos. Lección: las reglas se cumplen mejor cuando el bot tiene de dónde sacar la verdad.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Me preguntaba lo que ya sabía.</strong>&nbsp;Me preguntó fechas que estaban en mis CVs. Le aclaré que los datos salen de ahí. Igual con algunas métricas que no eran reales: las quité y quedó la regla de no usarlas nunca.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>El 90 % era muy estricto.</strong>&nbsp;Cero resultados en la primera búsqueda me obligó a revisar mi propio filtro. Ampliamos a vacantes en LATAM que publican salario y a roles nuevos, como AI PM. Aun así, una vacante con 85 % se quedó por fuera porque pedía habilidades que no tengo. Prefiero eso a mentir en un CV.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>No todo se puede delegar.</strong>&nbsp;Algunos formularios piden crear una cuenta o iniciar sesión con mi Google, y eso lo hago yo. A veces el envío falla: en una postulación la plataforma devolvió un error genérico, el bot me avisó en vez de marcarla como enviada, y al segundo intento sí pasó. Y los mensajes a reclutadores por LinkedIn (de máximo 200 caracteres) los redacta él, pero los envío yo.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Se le creció el alcance.</strong>&nbsp;Empezó buscando vacantes y terminó ayudándome con mi perfil de LinkedIn, mi perfil freelance y hasta imágenes para mi portafolio. Pasó de buscador de vacantes a asistente de carrera. Muy útil, pero como PM sé que el&nbsp;<em>scope creep</em>&nbsp;también hay que mirarlo con cariño y con límites.</p>
+
+
+
+<h2 class="wp-block-heading">Ser PM y entender la tecnología</h2>
+
+
+
+<p class="wp-block-paragraph">Fui programadora y hoy soy Project Manager, y este proyecto me confirmó algo: no dejé de pensar como dev, solo cambié el tipo de problemas que resuelvo.</p>
+
+
+
+<p class="wp-block-paragraph">Lo que hizo funcionar el bot no fue saber escribir el prompt perfecto. Fue hacer lo que haría con cualquier producto: entender el proceso, definir entradas y salidas, poner criterios de aceptación, decidir qué hace la máquina y qué decide la persona, y probar, corregir, volver a probar.</p>
+
+
+
+<p class="wp-block-paragraph">La IA amplifica tu proceso, no lo reemplaza. Si tu proceso es un desorden, vas a tener un desorden más rápido. Si lo tienes claro, te devuelve tiempo para lo que sí importa.</p>
+
+
+
+<p class="wp-block-paragraph">Así que si estás pensando en armar tu propio asistente, mi consejo es empezar por una hoja en blanco y escribir cómo lo haces tú. El prompt viene después.</p>
+
+
+
+<p class="wp-block-paragraph">¿Y tú qué parte de tu búsqueda de empleo le delegarías a un bot?</p>
+
+        </div>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="page">
+        <p class="footer-quote">
+          <span data-lang="en">“It's not about the tools you use, but what you create with them.”</span><span data-lang="es">“No se trata de las herramientas que usas, sino de lo que creas con ellas.”</span>
+        </p>
+        <div class="footer-row">
+          <a href="/"><img class="footer-logo" src="../../assets/img/logo-cangreja.png" alt="Cangreja.dev" width="234" height="54"></a>
+          <p>© 2026 Alejandra Zerdá Guzmán</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../../assets/js/site.js"></script>
+  </body>
+</html>
