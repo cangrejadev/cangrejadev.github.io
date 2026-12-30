@@ -291,7 +291,10 @@
   if ("IntersectionObserver" in window && tocLinks.length) {
     var byId = {};
     tocLinks.forEach(function (a) {
-      byId[(a.getAttribute("href") || "").slice(1)] = a;
+      var href = a.getAttribute("href") || "";
+      var hash = href.indexOf("#");
+      if (hash === -1) return;
+      byId[href.slice(hash + 1)] = a;
     });
     var obs = new IntersectionObserver(
       function (entries) {

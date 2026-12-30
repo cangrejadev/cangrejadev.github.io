@@ -1167,11 +1167,18 @@
               link: a.getAttribute("href") || "",
             };
           },
-          render: (o) =>
-            `<a class="blog-item" href="${escAttr(o.link || "#")}" target="_blank" rel="noopener">` +
-            `<span class="b-icon" aria-hidden="true">${esc(o.icon || "📄")}</span>` +
-            `<span class="b-main"><span class="b-title">${esc(o.title)}</span><span class="b-excerpt">${esc(o.excerpt)}</span></span>` +
-            `<time class="b-date" datetime="${escAttr(o.date)}">${esc(o.date)}</time></a>`,
+          render: (o) => {
+            const href = o.link || "#";
+            const external = /^https?:\/\//i.test(href);
+            return (
+              `<a class="blog-item" href="${escAttr(href)}"` +
+              (external ? ` target="_blank" rel="noopener"` : "") +
+              `>` +
+              `<span class="b-icon" aria-hidden="true">${esc(o.icon || "📄")}</span>` +
+              `<span class="b-main"><span class="b-title">${esc(o.title)}</span><span class="b-excerpt">${esc(o.excerpt)}</span></span>` +
+              `<time class="b-date" datetime="${escAttr(o.date)}">${esc(o.date)}</time></a>`
+            );
+          },
         },
         social: {
           title: "Redes",

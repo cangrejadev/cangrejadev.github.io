@@ -1,0 +1,155 @@
+[
+  {
+    "slug": "como-disene-un-bot-para-buscar-empleo-antes-de-escribir-una-sola-linea-de-prompt",
+    "title": "Cómo diseñé un bot para buscar empleo (antes de escribir una sola línea de prompt)",
+    "date": "2026-10-29",
+    "categories": [
+      "Sin categoría"
+    ],
+    "tags": [],
+    "excerpt": "Buscar trabajo cansa. Y no lo digo por las entrevistas: lo que agota es todo lo que pasa antes. Abrir veinte pestañas, leer la vacante, ver si de verdad encajo, adaptar la hoja de vida, escribir la carta, llenar el formulario número mil y…",
+    "featured": "assets/img/blog/Como-disene-un-bot-para-buscar-empleo.jpg"
+  },
+  {
+    "slug": "un-viaje-por-el-eje-cafetero-y-la-sucursal-del-cielo",
+    "title": "Un Viaje por el eje cafetero y la sucursal del cielo.",
+    "date": "2024-07-01",
+    "categories": [
+      "Sin categoría"
+    ],
+    "tags": [
+      "FlisolColombia",
+      "Software Libre",
+      "Ubuntu"
+    ],
+    "excerpt": "En el 2007, mientras cursaba mis estudios en ingeniería de sistemas, un grupo de compañeros me presentó al sistema operativo Ubuntu. En esa época, necesitábamos un CD para poder instalarlo. Quién se iba a imaginar que 17 años después, la c…",
+    "featured": "assets/img/blog/photo1719862977.jpeg"
+  },
+  {
+    "slug": "ruta-de-aprendizaje",
+    "title": "Cómo construir tu propia ruta de aprendizaje en Frontend",
+    "date": "2023-09-18",
+    "categories": [
+      "Sin categoría"
+    ],
+    "tags": [],
+    "excerpt": "Aprender desarrollo web puede parecer un reto abrumador. Cuando miras todo lo que existe —HTML, CSS, JavaScript, frameworks, herramientas— es fácil perderse entre tutoriales, cursos y listas interminables de recursos. Pero la clave está en…",
+    "featured": "assets/img/blog/S1-Mentorias-G-frontend.jpg"
+  },
+  {
+    "slug": "recursos",
+    "title": "Todo lo que necesitas para avanzar",
+    "date": "2023-09-18",
+    "categories": [
+      "Sin categoría"
+    ],
+    "tags": [],
+    "excerpt": "En este espacio encontrarás guías, plantillas y herramientas diseñadas para ayudarte a dar el siguiente paso en tu camino digital. Desde gestión de proyectos hasta transformación con inteligencia artificial, cada recurso está creado para q…",
+    "featured": "assets/img/blog/desarrollo-web.jpg"
+  },
+  {
+    "slug": "publicaciones-y-participaciones",
+    "title": "Publicaciones y participaciones",
+    "date": "2022-06-29",
+    "categories": [
+      "Sin categoría"
+    ],
+    "tags": [],
+    "excerpt": "Podcast – Decodifica tu futuro : Activismos en el mundo de la programación. Mujeres y código libre 15 desarrolladores españoles responden: sus plataformas favoritas para aprender lenguajes de programación Cuando el feminismo se traslada a…",
+    "featured": null
+  },
+  {
+    "slug": "pasar-un-proyecto-de-drupal-composer-a-drupal-recomended",
+    "title": "Pasar un proyecto de drupal-composer a drupal-recomended",
+    "date": "2021-06-08",
+    "categories": [
+      "Desarrollo Web"
+    ],
+    "tags": [
+      "Composer",
+      "Drupal",
+      "Drupal 8"
+    ],
+    "excerpt": "Ejecutar los siguientes pasos editando archivos y mediante comandos: Quitar dependencia drupal-scaffold: composer remove drupal-composer/drupal-scaffold Borrar del composer.json los siguientes items «drupal-scaffold»: { «initial»: { «.edit…",
+    "featured": "assets/img/blog/drupal-actualizacion.jpeg"
+  },
+  {
+    "slug": "actualizacion-core-drupal-composer",
+    "title": "Actualización de core de Drupal 8 con Composer",
+    "date": "2021-06-08",
+    "categories": [
+      "Desarrollo Web"
+    ],
+    "tags": [
+      "Drupal"
+    ],
+    "excerpt": "Las siguientes instrucciones incluyen comandos de Drush para facilitar los pasos para la actualización. Esto facilita y agiliza el proceso de actualización del core. Si se trata de un sitio Drupal que ya existe, verifique que esté tiene co…",
+    "featured": null
+  },
+  {
+    "slug": "actualizacion-del-core-de-drupal-7",
+    "title": "Actualizar el core de Drupal 7 usando file patch",
+    "date": "2020-11-30",
+    "categories": [
+      "Desarrollo Web"
+    ],
+    "tags": [
+      "Drupal",
+      "Drupal 7"
+    ],
+    "excerpt": "Los últimos años he venido trabajando cada vez con Drupal, y me encontrado que la documentación puede ser un poco confusa y la gran mayoría se encuentra en ingles. Como aporte a la comunidad iré creando contenido sobre algunas labores coti…",
+    "featured": "assets/img/blog/drupal-actualizacion.jpeg"
+  },
+  {
+    "slug": "que-es-el-teletrabajo",
+    "title": "¿Cómo trabajar desde casa y no morir en el intento?",
+    "date": "2020-03-12",
+    "categories": [
+      "Blog"
+    ],
+    "tags": [
+      "Herramientas",
+      "Steam",
+      "Teletrabajo",
+      "transformación digital"
+    ],
+    "excerpt": "Desde hace varios años se viene hablando sobre una modalidad de trabajo disruptiva, que poco a poco ha hecho cambiar esquemas a nivel organizacional y la forma en como vemos o cuantificamos nuestra productividad en el trabajo. Quiero compa…",
+    "featured": null
+  },
+  {
+    "slug": "diferencias-entre-diseno-web-y-desarrollo-web",
+    "title": "Diseño web VS Desarrollo Web",
+    "date": "2018-08-10",
+    "categories": [
+      "Blog"
+    ],
+    "tags": [
+      "css",
+      "Desarrollo web",
+      "Diseño web",
+      "Front End",
+      "html",
+      "JS"
+    ],
+    "excerpt": "Muchos piensan tener claro cuales son sus diferencias, la gran mayoría confunde los perfiles y piensan que sus funciones son las mismas o similares. El diseño y el desarrollo web son profesiones con enfoques diferentes, pero esto no indica…",
+    "featured": "assets/img/blog/diseno-web-1.png"
+  },
+  {
+    "slug": "geek-girls-tambien-es-software-libre",
+    "title": "Geek Girls también es Software Libre",
+    "date": "2018-04-19",
+    "categories": [
+      "Blog"
+    ],
+    "tags": [
+      "FLISOL",
+      "Geek Girls",
+      "GNU/LINUX",
+      "Linux",
+      "Mozilla",
+      "Software Libre"
+    ],
+    "excerpt": "La Región Latina desde el año 2005 celebra el Festival Latinoamericano de Instalación de Software Libre FLISOL, en la versión 2018 Geek Girls LatAm se vinculó activamente a la celebración. Ana Belisa Martínez, Diana Reyes y Alejandra Zerda…",
+    "featured": null
+  }
+]
