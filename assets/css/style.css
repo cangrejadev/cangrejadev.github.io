@@ -644,7 +644,8 @@
     /* Filter pills */
     .db-views { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 24px; }
     .portfolio-item.is-hidden,
-    .wd-card.is-hidden { display: none; }
+    .wd-card.is-hidden,
+    .wd-card.is-offpage { display: none; }
     .db-view {
       font-family: var(--f-mono); font-size: 12.5px; white-space: nowrap;
       color: var(--text); background: var(--surface);
@@ -654,7 +655,28 @@
     }
     .db-view:hover { color: var(--brand); }
     .db-view.active { background: var(--plum-2); border-color: var(--plum); color: var(--on-plum); }
- 
+
+    .wd-pager {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 10px; margin: 24px 0 0;
+    }
+    .wd-pager[hidden] { display: none; }
+    .wd-pager-pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+    .wd-pager-btn {
+      font-family: var(--f-mono); font-size: 12.5px; white-space: nowrap;
+      color: var(--text); background: var(--surface);
+      border: 1.5px solid var(--border); border-radius: 999px;
+      min-width: 38px; padding: 5px 13px; cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+    .wd-pager-btn:hover:not(:disabled) { color: var(--brand); }
+    .wd-pager-btn.active { background: var(--plum-2); border-color: var(--plum); color: var(--on-plum); }
+    .wd-pager-btn:disabled { opacity: 0.45; cursor: default; }
+    .wd-pager-status {
+      flex: 1 0 100%; margin: 2px 0 0; text-align: center;
+      font-family: var(--f-mono); font-size: 12px; color: var(--muted);
+    }
+
     .db-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .db-name { font-family: var(--f-mono); font-size: 13px; font-weight: 500; }
  

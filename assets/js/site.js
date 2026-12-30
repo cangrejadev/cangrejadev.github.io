@@ -315,24 +315,131 @@
   applyLang(currentLang(), false);
 
 
-  /* ---------- Web design gallery filter ---------- */
+  /* ---------- Web design gallery filter + pagination ---------- */
   (function () {
+    var PAGE_SIZE = 8;
     var views = document.querySelectorAll("[data-wd-filter]");
-    if (!views.length) return;
+    var grid = document.querySelector('[data-webdesign-list="items"]');
+    var pager = document.getElementById("wdPager");
+    if (!views.length || !grid) return;
+
+    var currentFilter = "*";
+    var currentPage = 1;
+    var pagesEl = pager ? pager.querySelector("[data-wd-pages]") : null;
+    var statusEl = pager ? pager.querySelector("[data-wd-status]") : null;
+    var prevBtn = pager ? pager.querySelector('[data-wd-page="prev"]') : null;
+    var nextBtn = pager ? pager.querySelector('[data-wd-page="next"]') : null;
+
+    function matchingCards() {
+      return Array.prototype.filter.call(grid.querySelectorAll(".wd-card"), function (card) {
+        var cats = (card.getAttribute("data-category") || "").split(/\s+/);
+        return currentFilter === "*" || cats.indexOf(currentFilter) !== -1;
+      });
+    }
+
+    function renderPager(totalPages) {
+      if (!pager || !pagesEl) return;
+      if (totalPages <= 1) {
+        pager.hidden = true;
+        pagesEl.innerHTML = "";
+        if (statusEl) statusEl.textContent = "";
+        return;
+      }
+      pager.hidden = false;
+      pagesEl.innerHTML = "";
+      for (var i = 1; i <= totalPages; i++) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "wd-pager-btn" + (i === currentPage ? " active" : "");
+        btn.setAttribute("data-wd-page", String(i));
+        btn.setAttribute("aria-label", (currentLang() === "es" ? "Página " : "Page ") + i);
+        if (i === currentPage) btn.setAttribute("aria-current", "page");
+        btn.textContent = String(i);
+        pagesEl.appendChild(btn);
+      }
+      if (prevBtn) prevBtn.disabled = currentPage <= 1;
+      if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+      if (statusEl) {
+        statusEl.innerHTML =
+          '<span data-lang="en">Page ' + currentPage + " of " + totalPages + "</span>" +
+          '<span data-lang="es">Página ' + currentPage + " de " + totalPages + "</span>";
+      }
+    }
+
+    function renderGallery(scroll) {
+      var cards = Array.prototype.slice.call(grid.querySelectorAll(".wd-card"));
+      var matched = matchingCards();
+      var totalPages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE) || 1);
+      if (!matched.length) totalPages = 1;
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+      var start = (currentPage - 1) * PAGE_SIZE;
+      var end = start + PAGE_SIZE;
+      var matchIndex = 0;
+      cards.forEach(function (card) {
+        var cats = (card.getAttribute("data-category") || "").split(/\s+/);
+        var match = currentFilter === "*" || cats.indexOf(currentFilter) !== -1;
+        card.classList.toggle("is-hidden", !match);
+        if (!match) {
+          card.classList.remove("is-offpage");
+          return;
+        }
+        card.classList.toggle("is-offpage", matchIndex < start || matchIndex >= end);
+        matchIndex += 1;
+      });
+      renderPager(matched.length > PAGE_SIZE ? totalPages : 1);
+      if (scroll) {
+        var section = document.getElementById("web-design");
+        if (section) {
+          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          section.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        }
+      }
+    }
+
     views.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var f = btn.getAttribute("data-wd-filter");
+        currentFilter = btn.getAttribute("data-wd-filter") || "*";
+        currentPage = 1;
         views.forEach(function (b) {
           var on = b === btn;
           b.classList.toggle("active", on);
           b.setAttribute("aria-selected", String(on));
         });
-        document.querySelectorAll(".wd-card").forEach(function (card) {
-          var cats = (card.getAttribute("data-category") || "").split(/\s+/);
-          card.classList.toggle("is-hidden", f !== "*" && cats.indexOf(f) === -1);
-        });
+        renderGallery(false);
       });
     });
+
+    if (pager) {
+      pager.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-wd-page]");
+        if (!btn || btn.disabled) return;
+        var matched = matchingCards();
+        var totalPages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
+        var action = btn.getAttribute("data-wd-page");
+        var next = currentPage;
+        if (action === "prev") next = currentPage - 1;
+        else if (action === "next") next = currentPage + 1;
+        else next = parseInt(action, 10);
+        if (!next || next === currentPage || next < 1 || next > totalPages) return;
+        currentPage = next;
+        renderGallery(true);
+      });
+    }
+
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (pager) {
+          pager.setAttribute(
+            "aria-label",
+            currentLang() === "es" ? "Páginas de diseños web" : "Website design pages"
+          );
+        }
+        renderPager(matchingCards().length > PAGE_SIZE ? Math.ceil(matchingCards().length / PAGE_SIZE) : 1);
+      });
+    });
+
+    renderGallery(false);
   })();
 
 })();
