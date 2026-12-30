@@ -1,0 +1,9 @@
+{
+  "name": "cangrejadev.github.io",
+  "private": true,
+  "description": "Static site for cangreja.dev",
+  "scripts": {
+    "dev": "node scripts/serve.js",
+    "start": "node scripts/serve.js"
+  }
+}
