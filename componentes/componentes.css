@@ -99,3 +99,9 @@
     .toc li { padding: 4px 0; }
     .toc a { font-family: var(--f-mono); font-size: 13px; color: var(--text); text-decoration: none; }
     .toc a:hover { color: var(--brand); }
+
+    /* Paginator preview: keep the same control width as the live portfolio grid */
+    @media (max-width: 720px) {
+      #paginator .component-preview { padding-left: 0; padding-right: 0; }
+      #paginator .wd-grid { padding-left: 12px; padding-right: 12px; }
+    }
