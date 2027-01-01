@@ -20,6 +20,10 @@
     <link rel="stylesheet" href="assets/css/fonts.css" />
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="componentes/componentes.css" />
+    <link rel="stylesheet" href="assets/css/blog.css" />
+    <script src="assets/js/blog-pipeline.js"></script>
+    <script src="assets/js/blog-notion.js"></script>
+    <script src="assets/js/site.js"></script>
     <style>
       .nf { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px 16px; }
       .nf-emoji { font-size: 4rem; line-height: 1; }
@@ -28,8 +32,8 @@
       .nf .btn { margin-top: 24px; }
     </style>
   </head>
-  <body>
-    <main class="nf">
+  <body data-blog-missing="1">
+    <main class="nf" id="main">
       <div>
         <div class="nf-emoji" aria-hidden="true">🦀</div>
         <h1><span data-lang="en">This page doesn't exist</span><span data-lang="es">Esta página no existe</span></h1>

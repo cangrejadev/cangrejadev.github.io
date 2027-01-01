@@ -418,6 +418,10 @@
     });
 
     renderPage(false);
+    document.addEventListener("blog:posts-rendered", function () {
+      currentPage = 1;
+      renderPage(false);
+    });
   })();
 
 
