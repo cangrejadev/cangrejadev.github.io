@@ -275,7 +275,17 @@ class BlogStore:
             return None
         if not include_drafts and meta.get("status") != "Publicado":
             return None
-        return {"meta": meta, "body": self.markdown(page["id"])}
+        body = self.markdown(page["id"])
+        post = {"meta": meta, "body": body, "keepHtml": False}
+        static = ROOT / "blog" / slug / "index.html"
+        if static.exists():
+            html = static.read_text(encoding="utf-8")
+            if "document_" in html and "document_" not in body:
+                post["keepHtml"] = True
+                match = re.search(r'<div class="post-body">([\s\S]*?)</div>\s*</article>', html)
+                if match:
+                    post["bodyHtml"] = match.group(1).strip()
+        return post
 
     def save_post(self, meta, body, previous_slug=None):
         slug = (meta.get("slug") or "").strip()

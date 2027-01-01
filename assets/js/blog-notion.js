@@ -85,11 +85,46 @@
     );
   }
 
+  function updateArticleHeader(article, meta) {
+    var title = article.querySelector("h1");
+    var time = article.querySelector("time.b-date");
+    var chips = article.querySelector(".post-chips");
+    if (title && meta.title) title.textContent = meta.title;
+    if (time && meta.date) {
+      time.setAttribute("datetime", meta.date);
+      time.textContent = meta.date;
+    }
+    if (chips) {
+      var items = [].concat(meta.categories || [], meta.tags || []).filter(function (item, i, all) {
+        return item && all.indexOf(item) === i;
+      });
+      if (!items.length) items = ["Blog"];
+      chips.innerHTML = items.map(function (c) { return "<span>" + escapeHtml(c) + "</span>"; }).join("");
+    }
+    if (meta.title) document.title = meta.title + " — Alejandra Zerdá";
+  }
+
   function renderArticle(post) {
     var meta = post.meta || {};
     var prefix = assetPrefix();
     var article = document.querySelector("article.post");
     if (!article || !P) return;
+    var existingBody = article.querySelector(".post-body");
+    if (post.keepHtml && existingBody && existingBody.innerHTML.trim()) {
+      updateArticleHeader(article, meta);
+      return;
+    }
+    if (post.keepHtml && post.bodyHtml) {
+      updateArticleHeader(article, meta);
+      var body = article.querySelector(".post-body");
+      if (!body) {
+        body = document.createElement("div");
+        body.className = "post-body";
+        article.appendChild(body);
+      }
+      body.innerHTML = post.bodyHtml;
+      return;
+    }
     var featured = meta.featured ? P.renderMarkdown("![x](" + meta.featured + ")", { assetPrefix: prefix }) : "";
     featured = featured.replace(/^<p>/, "").replace(/<\/p>$/, "");
     var chips = []
