@@ -8,7 +8,9 @@
     ],
     "tags": [],
     "excerpt": "Cómo diseñé un bot que revisa vacantes, adapta la hoja de vida y hace seguimiento de las postulaciones.",
-    "featured": "assets/img/blog/Como-disene-un-bot-para-buscar-empleo.jpg"
+    "featured": "assets/img/blog/Como-disene-un-bot-para-buscar-empleo.jpg",
+    "excerpt_en": "How I designed a bot that reviews job posts, adapts a résumé, and follows up on applications.",
+    "card": "assets/img/blog/Como-disene-un-bot-para-buscar-empleo.jpg"
   },
   {
     "slug": "un-viaje-por-el-eje-cafetero-y-la-sucursal-del-cielo",
@@ -23,7 +25,9 @@
       "Ubuntu"
     ],
     "excerpt": "Un recorrido por Armenia, Cali y Pereira para hablar de Ubuntu 24.04 y software libre en FLISOL.",
-    "featured": "assets/img/blog/photo1719862977.jpeg"
+    "featured": "assets/img/blog/photo1719862977.jpeg",
+    "excerpt_en": "A FLISOL tour through Armenia, Cali, and Pereira, sharing Ubuntu 24.04 and free software.",
+    "card": "assets/img/blog/photo1719862977.jpeg"
   },
   {
     "slug": "ruta-de-aprendizaje",
@@ -34,7 +38,9 @@
     ],
     "tags": [],
     "excerpt": "Cómo armar una ruta de aprendizaje en frontend, clara y enfocada en tus objetivos.",
-    "featured": "assets/img/blog/S1-Mentorias-G-frontend.jpg"
+    "featured": "assets/img/blog/S1-Mentorias-G-frontend.jpg",
+    "excerpt_en": "How to build a clear frontend learning path, focused on your goals instead of endless tutorials.",
+    "card": "assets/img/blog/S1-Mentorias-G-frontend.jpg"
   },
   {
     "slug": "recursos",
@@ -45,7 +51,9 @@
     ],
     "tags": [],
     "excerpt": "Guías, plantillas y herramientas para avanzar en gestión de proyectos y transformación digital.",
-    "featured": "assets/img/blog/desarrollo-web.jpg"
+    "featured": "assets/img/blog/desarrollo-web.jpg",
+    "excerpt_en": "Guides, templates, and tools for project management and digital transformation.",
+    "card": "assets/img/blog/desarrollo-web.jpg"
   },
   {
     "slug": "publicaciones-y-participaciones",
@@ -56,7 +64,9 @@
     ],
     "tags": [],
     "excerpt": "Podcasts, artículos y charlas sobre mujeres en tecnología, software libre y teletrabajo.",
-    "featured": null
+    "featured": null,
+    "excerpt_en": "Podcasts, articles, and talks about women in tech, free software, and remote work.",
+    "card": null
   },
   {
     "slug": "pasar-un-proyecto-de-drupal-composer-a-drupal-recomended",
@@ -71,7 +81,9 @@
       "Drupal 8"
     ],
     "excerpt": "Pasos para migrar un proyecto Drupal de drupal-composer a drupal/core-recommended.",
-    "featured": "assets/img/blog/drupal-actualizacion.jpeg"
+    "featured": "assets/img/blog/drupal-actualizacion.jpeg",
+    "excerpt_en": "Steps to move a Drupal project from drupal-composer to drupal/core-recommended.",
+    "card": "assets/img/blog/drupal-actualizacion.jpeg"
   },
   {
     "slug": "actualizacion-core-drupal-composer",
@@ -84,7 +96,9 @@
       "Drupal"
     ],
     "excerpt": "Cómo actualizar el core de Drupal 8 con Composer y Drush, después de respaldar el sitio.",
-    "featured": null
+    "featured": null,
+    "excerpt_en": "How to update Drupal 8 core with Composer and Drush, after backing up the site.",
+    "card": "assets/img/blog/drupal-actualizacion.jpeg"
   },
   {
     "slug": "actualizacion-del-core-de-drupal-7",
@@ -98,7 +112,9 @@
       "Drupal 7"
     ],
     "excerpt": "Cómo actualizar el core de Drupal 7 con un archivo patch y comandos habituales.",
-    "featured": "assets/img/blog/drupal-actualizacion.jpeg"
+    "featured": "assets/img/blog/drupal-actualizacion.jpeg",
+    "excerpt_en": "How to update Drupal 7 core with a patch file and common command-line tools.",
+    "card": "assets/img/blog/drupal-actualizacion.jpeg"
   },
   {
     "slug": "que-es-el-teletrabajo",
@@ -114,7 +130,9 @@
       "transformación digital"
     ],
     "excerpt": "Experiencia, dificultades y una metodología para trabajar desde casa.",
-    "featured": null
+    "featured": null,
+    "excerpt_en": "A personal take on remote work: the difficulties, and a method for working from home.",
+    "card": "assets/img/blog/domenico-loia-364221-unsplash.jpg"
   },
   {
     "slug": "diferencias-entre-diseno-web-y-desarrollo-web",
@@ -132,7 +150,9 @@
       "JS"
     ],
     "excerpt": "En qué se diferencian el diseño web y el desarrollo web, y por qué se complementan.",
-    "featured": "assets/img/blog/diseno-web-1.png"
+    "featured": "assets/img/blog/diseno-web-1.png",
+    "excerpt_en": "How web design and web development differ, and why the two roles complement each other.",
+    "card": "assets/img/blog/diseno-web-1.png"
   },
   {
     "slug": "geek-girls-tambien-es-software-libre",
@@ -150,6 +170,8 @@
       "Software Libre"
     ],
     "excerpt": "Cómo Geek Girls LatAm se sumó a FLISOL 2018 para compartir software libre con la comunidad.",
-    "featured": null
+    "featured": null,
+    "excerpt_en": "How Geek Girls LatAm joined FLISOL 2018 to share free software with the community.",
+    "card": "assets/img/blog/tech-sister-300x300.jpg"
   }
 ]

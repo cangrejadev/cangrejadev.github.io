@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Panel del blog — Alejandra Zerdá</title>
+    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+    <link rel="icon" href="assets/img/favicon.ico" />
+    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <style>
+      :root {
+        --paper: #fcf8fa;
+        --surface: #ffffff;
+        --surface-2: #f8eef3;
+        --ink: #33093e;
+        --text: #333333;
+        --muted: #7a6573;
+        --line: rgba(77, 19, 63, 0.14);
+        --brand: #3caac1;
+        --brand-hover: #2f8a9e;
+        --brand-soft: #ddf1f5;
+        --plum: #7d5392;
+        --plum-soft: #f2e3ee;
+        --warn: #8a5a00;
+        --warn-soft: #fdf1d8;
+        --err: #a3123a;
+        --err-soft: #fbe3ea;
+        --ok: #4b6b25;
+        --ok-soft: #e4f1d6;
+        --f-head: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+        --f-body: "Fira Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; }
+      body {
+        font-family: var(--f-body);
+        font-size: 15px;
+        color: var(--text);
+        background: var(--paper);
+      }
+      a { color: var(--brand-hover); }
+      h1, h2, h3 { font-family: var(--f-head); color: var(--ink); margin: 0; }
+      .adm-top {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 20px;
+        background: var(--surface);
+        border-bottom: 2px solid var(--ink);
+      }
+      .adm-top img { height: 38px; width: auto; }
+      .adm-title { display: flex; flex-direction: column; line-height: 1.15; }
+      .adm-title h1 { font-size: 1.05rem; }
+      .adm-title span { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); }
+      .adm-top-actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .btn {
+        cursor: pointer;
+        font: 600 13.5px var(--f-body);
+        padding: 8px 14px;
+        border-radius: 10px;
+        border: 2px solid var(--ink);
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 3px 3px 0 var(--ink);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+      .btn-primary { background: var(--brand); color: #fff; }
+      .btn-plum { background: var(--plum); color: #fff; }
+      .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .btn-sm { padding: 5px 10px; font-size: 12.5px; box-shadow: 2px 2px 0 var(--ink); }
+      .layout {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr) minmax(0, 42%);
+        height: calc(100vh - 62px);
+      }
+      .sidebar, .editor { overflow: auto; }
+      .sidebar {
+        border-right: 2px solid var(--ink);
+        background: var(--surface);
+        padding: 14px 12px 24px;
+      }
+      .sidebar h2, .editor h2 { font-size: 0.95rem; margin-bottom: 8px; }
+      .hint, .muted { color: var(--muted); font-size: 13px; }
+      .post-list { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 16px; }
+      .post-btn {
+        text-align: left;
+        cursor: pointer;
+        border: 2px solid transparent;
+        background: none;
+        border-radius: 9px;
+        padding: 8px 10px;
+        font: 500 13.5px var(--f-body);
+        color: var(--text);
+      }
+      .post-btn:hover { background: var(--surface-2); }
+      .post-btn.active { background: var(--brand-soft); border-color: var(--ink); color: var(--ink); font-weight: 600; }
+      .post-btn small { display: block; font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+      .editor { padding: 16px 18px 40px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .field { margin-bottom: 10px; }
+      .field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+      .field input, .field textarea, .md {
+        width: 100%;
+        border: 2px solid var(--ink);
+        border-radius: 10px;
+        padding: 8px 10px;
+        font: 14px var(--f-body);
+        background: var(--surface);
+        color: var(--text);
+      }
+      .md {
+        min-height: 340px;
+        font-family: var(--f-mono);
+        font-size: 13px;
+        line-height: 1.45;
+        resize: vertical;
+      }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+      .status { display: none; margin: 0 0 12px; padding: 8px 10px; border-radius: 8px; }
+      .status.show { display: block; }
+      .status.ok { background: var(--ok-soft); color: var(--ok); }
+      .status.warn { background: var(--warn-soft); color: var(--warn); }
+      .status.err { background: var(--err-soft); color: var(--err); }
+      .token-state { margin: 0; font-size: 13px; }
+      .token-state.ok { color: var(--ok); }
+      .preview {
+        border-left: 2px solid var(--ink);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        background: var(--surface-2);
+      }
+      .preview-bar {
+        padding: 8px 12px;
+        border-bottom: 2px solid var(--ink);
+        background: var(--surface);
+        font-family: var(--f-mono);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      #preview { flex: 1; width: 100%; border: 0; background: #fff; }
+      .setup {
+        border: 2px solid var(--ink);
+        border-radius: 12px;
+        padding: 10px 12px;
+        background: var(--surface);
+        margin-bottom: 14px;
+      }
+      .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(51, 9, 62, 0.35);
+        place-items: center;
+        z-index: 40;
+      }
+      .modal.show { display: grid; }
+      .modal .card {
+        width: min(460px, calc(100% - 32px));
+        background: var(--surface);
+        border: 2px solid var(--ink);
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: 6px 6px 0 var(--ink);
+      }
+      .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+      input[type="file"] { display: none; }
+      @media (max-width: 1100px) {
+        .layout { grid-template-columns: 1fr; height: auto; }
+        .preview { min-height: 70vh; border-left: 0; border-top: 2px solid var(--ink); }
+        .sidebar { border-right: 0; border-bottom: 2px solid var(--ink); }
+        .grid-2 { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="adm-top">
+      <img src="assets/img/logo-cangreja.png" alt="Cangreja.dev" width="165" height="38" />
+      <div class="adm-title">
+        <h1>Panel del blog</h1>
+        <span>Markdown · blog/content</span>
+      </div>
+      <div class="adm-top-actions">
+        <a class="btn btn-sm" href="admin.html">Panel de contenido</a>
+        <button type="button" class="btn btn-sm" id="btnDownload" disabled>Descargar archivos</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btnPublish" disabled>Publicar (crear Pull Request)</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <h2>Artículos</h2>
+        <p class="hint">Carga los Markdown publicados o abre un archivo <code>.md</code> de tu computador.</p>
+        <div class="toolbar">
+          <button type="button" class="btn btn-sm btn-primary" id="btnLoad">Cargar publicados</button>
+          <button type="button" class="btn btn-sm" id="btnNew">Nuevo</button>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="btn btn-sm" id="btnPickMd">Cargar .md…</button>
+          <input type="file" id="mdFile" accept=".md,text/markdown,text/plain" />
+        </div>
+        <div class="post-list" id="postList"></div>
+      </aside>
+
+      <main class="editor">
+        <div id="status" class="status" role="status"></div>
+        <details class="setup" open>
+          <summary>Conexión y publicación</summary>
+          <p class="hint">
+            El token se lee del archivo <code>.env</code> local, igual que en el panel de contenido.
+            Sirve la carpeta con <code>python3 -m http.server</code> y abre
+            <code>http://localhost:8000/blog-admin.html</code>. El token no se guarda en el navegador.
+          </p>
+          <div class="toolbar">
+            <p class="token-state" id="tokenState">Token de GitHub: buscando .env…</p>
+            <button type="button" class="btn btn-sm" id="btnPickEnv">Elegir archivo .env…</button>
+            <input type="file" id="envFile" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="ghOwner">Owner</label>
+              <input type="text" id="ghOwner" value="cangrejadev" spellcheck="false" />
+            </div>
+            <div class="field">
+              <label for="ghRepo">Repositorio</label>
+              <input type="text" id="ghRepo" value="cangrejadev.github.io" spellcheck="false" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="ghBase">Rama base</label>
+            <input type="text" id="ghBase" value="main" spellcheck="false" />
+          </div>
+        </details>
+
+        <h2>Front matter</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="fTitle">Título</label>
+            <input id="fTitle" />
+          </div>
+          <div class="field">
+            <label for="fSlug">Slug</label>
+            <input id="fSlug" spellcheck="false" />
+          </div>
+          <div class="field">
+            <label for="fDate">Fecha</label>
+            <input id="fDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="fFeatured">Imagen destacada</label>
+            <input id="fFeatured" placeholder="assets/img/blog/ejemplo.jpg" spellcheck="false" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="fCard">Imagen de la tarjeta</label>
+          <input id="fCard" placeholder="assets/img/blog/ejemplo.jpg" spellcheck="false" />
+        </div>
+        <div class="field">
+          <label for="fExcerpt">Resumen (ES)</label>
+          <textarea id="fExcerpt" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label for="fExcerptEn">Resumen (EN)</label>
+          <textarea id="fExcerptEn" rows="2"></textarea>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="fCategories">Categorías (separadas por coma)</label>
+            <input id="fCategories" />
+          </div>
+          <div class="field">
+            <label for="fTags">Etiquetas (separadas por coma)</label>
+            <input id="fTags" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="fBody">Cuerpo en Markdown</label>
+          <textarea id="fBody" class="md" spellcheck="true"></textarea>
+        </div>
+      </main>
+
+      <section class="preview" aria-label="Vista previa">
+        <div class="preview-bar">vista previa del artículo</div>
+        <iframe id="preview" title="Vista previa del artículo"></iframe>
+      </section>
+    </div>
+
+    <div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="card">
+        <h3 id="confirmTitle">¿Publicar el artículo?</h3>
+        <p>
+          Se creará una rama y un Pull Request con el Markdown, la página del artículo,
+          <code>blog/posts.json</code>, el listado <code>/blog/</code> y los 3 artículos del inicio.
+        </p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-sm" id="btnModalCancel">Cancelar</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btnModalConfirm">Crear Pull Request</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/js/blog-pipeline.js"></script>
+    <script>
+      "use strict";
+
+      const $ = (sel) => document.querySelector(sel);
+      const P = window.BlogPipeline;
+      const GH_SETTINGS_KEY = "blog-admin-gh-settings-v1";
+
+      const state = {
+        posts: [],
+        current: -1,
+        blogIndex: "",
+        homeIndex: "",
+        dirty: false,
+        userTouched: false,
+      };
+
+      const fields = {
+        title: $("#fTitle"),
+        slug: $("#fSlug"),
+        date: $("#fDate"),
+        featured: $("#fFeatured"),
+        card: $("#fCard"),
+        excerpt: $("#fExcerpt"),
+        excerpt_en: $("#fExcerptEn"),
+        categories: $("#fCategories"),
+        tags: $("#fTags"),
+        body: $("#fBody"),
+      };
+
+      function setStatus(msg, kind) {
+        const el = $("#status");
+        el.className = "status show " + (kind || "warn");
+        el.innerHTML = msg;
+      }
+
+      function splitList(value) {
+        return String(value || "")
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+      }
+
+      function today() {
+        return new Date().toISOString().slice(0, 10);
+      }
+
+      function emptyMeta() {
+        return {
+          title: "",
+          slug: "",
+          date: today(),
+          excerpt: "",
+          excerpt_en: "",
+          description: "",
+          home_title: "",
+          home_excerpt: "",
+          categories: ["Blog"],
+          tags: [],
+          featured: "",
+          card: "",
+        };
+      }
+
+      function readForm() {
+        const meta = Object.assign(emptyMeta(), state.posts[state.current] ? state.posts[state.current].meta : {});
+        meta.title = fields.title.value.trim();
+        meta.slug = P.slugify(fields.slug.value.trim() || meta.title);
+        meta.date = fields.date.value || today();
+        meta.featured = fields.featured.value.trim();
+        meta.card = fields.card.value.trim() || meta.featured;
+        meta.excerpt = fields.excerpt.value.trim();
+        meta.excerpt_en = fields.excerpt_en.value.trim();
+        meta.categories = splitList(fields.categories.value);
+        meta.tags = splitList(fields.tags.value);
+        meta.home_title = meta.home_title || meta.title;
+        meta.home_excerpt = meta.home_excerpt || meta.excerpt;
+        meta.description = meta.description || meta.excerpt;
+        return { meta, body: fields.body.value };
+      }
+
+      function writeForm(entry) {
+        const meta = entry.meta;
+        fields.title.value = meta.title || "";
+        fields.slug.value = meta.slug || "";
+        fields.date.value = meta.date || today();
+        fields.featured.value = meta.featured || "";
+        fields.card.value = meta.card || "";
+        fields.excerpt.value = meta.excerpt || "";
+        fields.excerpt_en.value = meta.excerpt_en || "";
+        fields.categories.value = (meta.categories || []).join(", ");
+        fields.tags.value = (meta.tags || []).join(", ");
+        fields.body.value = entry.body || "";
+      }
+
+      function renderList() {
+        const box = $("#postList");
+        box.innerHTML = "";
+        P.sortPosts(state.posts).forEach((entry) => {
+          const idx = state.posts.indexOf(entry);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "post-btn" + (idx === state.current ? " active" : "");
+          btn.innerHTML = (entry.meta.title || "(sin título)") + "<small>" + (entry.meta.date || "") + " · " + (entry.meta.slug || "") + "</small>";
+          btn.addEventListener("click", () => selectPost(idx));
+          box.appendChild(btn);
+        });
+      }
+
+      function updatePreview() {
+        if (state.current < 0) return;
+        const entry = readForm();
+        const html = P.generatePostHtml(entry.meta, entry.body, {
+          preview: true,
+          baseHref: new URL(".", location.href).href,
+        });
+        $("#preview").srcdoc = html;
+      }
+
+      function selectPost(idx, skipCommit) {
+        state.userTouched = true;
+        if (!skipCommit && state.current >= 0) commitForm();
+        state.current = idx;
+        writeForm(state.posts[idx]);
+        renderList();
+        updatePreview();
+        $("#btnDownload").disabled = false;
+        $("#btnPublish").disabled = false;
+      }
+
+      function commitForm() {
+        if (state.current < 0) return;
+        const entry = readForm();
+        if (!entry.meta.slug) entry.meta.slug = P.slugify(entry.meta.title) || "articulo";
+        state.posts[state.current] = entry;
+      }
+
+      async function fetchText(path) {
+        const res = await fetch(path, { cache: "no-store" });
+        if (!res.ok) throw new Error("No se pudo leer " + path + " (HTTP " + res.status + ")");
+        return res.text();
+      }
+
+      async function loadPublished() {
+        try {
+          const posts = JSON.parse(await fetchText("blog/posts.json"));
+          const loaded = [];
+          for (const post of posts) {
+            const md = await fetchText("blog/content/" + post.slug + ".md");
+            loaded.push(P.parseFrontMatter(md));
+          }
+          if (state.userTouched) return;
+          state.posts = loaded;
+          state.blogIndex = await fetchText("blog/index.html");
+          state.homeIndex = await fetchText("index.html");
+          state.current = -1;
+          renderList();
+          if (state.posts.length) selectPost(0);
+          setStatus("Se cargaron " + state.posts.length + " artículos desde blog/content.", "ok");
+        } catch (err) {
+          setStatus("No se pudieron cargar los artículos: " + err.message, "err");
+        }
+      }
+
+      function createNew() {
+        state.userTouched = true;
+        if (state.current >= 0) commitForm();
+        const entry = {
+          meta: emptyMeta(),
+          body: "## Título de sección\n\nEscribe aquí el artículo en Markdown.\n",
+        };
+        state.posts.unshift(entry);
+        state.current = -1;
+        selectPost(0, true);
+        setStatus("Artículo nuevo. Completa el front matter y el Markdown.", "warn");
+      }
+
+      function loadMarkdownFile(text, name) {
+        state.userTouched = true;
+        if (state.current >= 0) commitForm();
+        const parsed = P.parseFrontMatter(text);
+        if (!parsed.meta.slug) parsed.meta.slug = P.slugify(parsed.meta.title || name.replace(/\.md$/i, ""));
+        const existing = state.posts.findIndex((p) => p.meta.slug === parsed.meta.slug);
+        if (existing >= 0) state.posts[existing] = parsed;
+        else state.posts.unshift(parsed);
+        state.current = -1;
+        selectPost(existing >= 0 ? existing : 0, true);
+        setStatus("Markdown cargado desde " + name + ".", "ok");
+      }
+
+      function crc32(bytes) {
+        let c = ~0;
+        for (let i = 0; i < bytes.length; i++) {
+          c ^= bytes[i];
+          for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+        }
+        return ~c >>> 0;
+      }
+
+      function zipStore(files) {
+        const encoder = new TextEncoder();
+        const chunks = [];
+        const central = [];
+        let offset = 0;
+        Object.keys(files).forEach((name) => {
+          const data = encoder.encode(files[name]);
+          const nameBytes = encoder.encode(name);
+          const crc = crc32(data);
+          const local = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(local.buffer);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(8, 0, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, data.length, true);
+          lv.setUint32(22, data.length, true);
+          lv.setUint16(26, nameBytes.length, true);
+          local.set(nameBytes, 30);
+          chunks.push(local, data);
+          const dir = new Uint8Array(46 + nameBytes.length);
+          const dv = new DataView(dir.buffer);
+          dv.setUint32(0, 0x02014b50, true);
+          dv.setUint16(10, 0, true);
+          dv.setUint32(16, crc, true);
+          dv.setUint32(20, data.length, true);
+          dv.setUint32(24, data.length, true);
+          dv.setUint16(28, nameBytes.length, true);
+          dv.setUint32(42, offset, true);
+          dir.set(nameBytes, 46);
+          central.push(dir);
+          offset += local.length + data.length;
+        });
+        const centralSize = central.reduce((n, c) => n + c.length, 0);
+        const end = new Uint8Array(22);
+        const ev = new DataView(end.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(8, central.length, true);
+        ev.setUint16(10, central.length, true);
+        ev.setUint32(12, centralSize, true);
+        ev.setUint32(16, offset, true);
+        return new Blob([...chunks, ...central, end], { type: "application/zip" });
+      }
+
+      async function ensureSiteFiles() {
+        if (!state.blogIndex) state.blogIndex = await fetchText("blog/index.html");
+        if (!state.homeIndex) state.homeIndex = await fetchText("index.html");
+      }
+
+      async function buildFiles() {
+        commitForm();
+        await ensureSiteFiles();
+        const current = state.posts[state.current];
+        if (!current || !current.meta.slug || !current.meta.title) {
+          throw new Error("El artículo necesita título y slug.");
+        }
+        const dup = state.posts.filter((p) => p.meta.slug === current.meta.slug);
+        if (dup.length > 1) throw new Error("Hay más de un artículo con el slug " + current.meta.slug + ".");
+        return P.collectPublishFiles(state.posts, state.blogIndex, state.homeIndex, current.meta.slug);
+      }
+
+      /* ---------- .env + GitHub, mismo modelo que admin.html ---------- */
+      const gh = { owner: $("#ghOwner"), repo: $("#ghRepo"), base: $("#ghBase") };
+      let envToken = "";
+      try {
+        const s = JSON.parse(localStorage.getItem(GH_SETTINGS_KEY) || "{}");
+        if (s.owner) gh.owner.value = s.owner;
+        if (s.repo) gh.repo.value = s.repo;
+        if (s.base) gh.base.value = s.base;
+      } catch (e) {}
+      Object.values(gh).forEach((inp) =>
+        inp.addEventListener("change", () => {
+          try {
+            localStorage.setItem(GH_SETTINGS_KEY, JSON.stringify({
+              owner: gh.owner.value.trim(),
+              repo: gh.repo.value.trim(),
+              base: gh.base.value.trim(),
+            }));
+          } catch (e) {}
+        })
+      );
+
+      function isLocalHost() {
+        return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+      }
+      function parseEnv(text) {
+        const vars = {};
+        text.split(/\r?\n/).forEach((line) => {
+          const m = line.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
+          if (!m) return;
+          let v = m[2];
+          const quoted = v.match(/^(["'])(.*?)\1/);
+          vars[m[1]] = quoted ? quoted[2] : v.replace(/\s+#.*$/, "");
+        });
+        return vars;
+      }
+      function setTokenState(msg, ok) {
+        const el = $("#tokenState");
+        el.textContent = msg;
+        el.classList.toggle("ok", !!ok);
+      }
+      function applyEnv(text, origin) {
+        if (/^\s*</.test(text)) {
+          return setTokenState("Token de GitHub: el servidor devolvió una página web en lugar del .env. Usa “Elegir archivo .env…”.", false);
+        }
+        const env = parseEnv(text);
+        const token = env.GITHUB_TOKEN || env.GH_TOKEN || env.GITHUB_PAT;
+        if (env.GITHUB_OWNER) gh.owner.value = env.GITHUB_OWNER;
+        if (env.GITHUB_REPO) gh.repo.value = env.GITHUB_REPO;
+        if (env.GITHUB_BASE) gh.base.value = env.GITHUB_BASE;
+        if (!token) return setTokenState("Token de GitHub: " + origin + " no tiene GITHUB_TOKEN.", false);
+        envToken = token;
+        setTokenState("Token de GitHub: cargado desde " + origin + " ✓", true);
+      }
+      async function loadEnv() {
+        if (!isLocalHost()) {
+          return setTokenState("Token de GitHub: aquí no se lee el .env automáticamente (solo en localhost). Usa “Elegir archivo .env…” o descarga los archivos.", false);
+        }
+        try {
+          const res = await fetch(".env", { cache: "no-store" });
+          if (!res.ok) {
+            return setTokenState("Token de GitHub: el servidor no entrega el .env (HTTP " + res.status + "). Usa “Elegir archivo .env…”.", false);
+          }
+          applyEnv(await res.text(), "el .env");
+        } catch (e) {
+          setTokenState("Token de GitHub: no se pudo pedir el .env al servidor. Usa “Elegir archivo .env…”.", false);
+        }
+      }
+
+      function b64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = "";
+        bytes.forEach((b) => (bin += String.fromCharCode(b)));
+        return btoa(bin);
+      }
+
+      async function ghRequest(path, opts) {
+        opts = opts || {};
+        if (!envToken) throw new Error("Falta el token: agrega GITHUB_TOKEN a tu archivo .env y abre el panel desde localhost.");
+        const res = await fetch("https://api.github.com/" + path, {
+          ...opts,
+          headers: {
+            Authorization: "Bearer " + envToken,
+            Accept: "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            ...(opts.body ? { "Content-Type": "application/json" } : {}),
+          },
+        });
+        if (!res.ok) {
+          let detail = "";
+          try { detail = (await res.json()).message || ""; } catch (e) {}
+          throw new Error("GitHub " + res.status + " en " + path.split("?")[0] + (detail ? ": " + detail : ""));
+        }
+        return res.status === 204 ? null : res.json();
+      }
+
+      async function createPullRequest(files) {
+        const owner = gh.owner.value.trim();
+        const repo = gh.repo.value.trim();
+        const base = gh.base.value.trim() || "main";
+        if (!owner || !repo) throw new Error("Falta el owner o el repositorio.");
+        const r = "repos/" + owner + "/" + repo;
+        const branch = "blog-update-" + new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
+        setStatus("Leyendo la rama " + base + "…", "warn");
+        const baseRef = await ghRequest(r + "/git/ref/heads/" + encodeURIComponent(base));
+        const baseCommit = await ghRequest(r + "/git/commits/" + baseRef.object.sha);
+        setStatus("Creando la rama " + branch + "…", "warn");
+        await ghRequest(r + "/git/refs", {
+          method: "POST",
+          body: JSON.stringify({ ref: "refs/heads/" + branch, sha: baseRef.object.sha }),
+        });
+        const tree = [];
+        const paths = Object.keys(files);
+        for (let i = 0; i < paths.length; i++) {
+          const path = paths[i];
+          setStatus("Subiendo " + path + " (" + (i + 1) + "/" + paths.length + ")…", "warn");
+          const blob = await ghRequest(r + "/git/blobs", {
+            method: "POST",
+            body: JSON.stringify({ content: b64(files[path]), encoding: "base64" }),
+          });
+          tree.push({ path, mode: "100644", type: "blob", sha: blob.sha });
+        }
+        const newTree = await ghRequest(r + "/git/trees", {
+          method: "POST",
+          body: JSON.stringify({ base_tree: baseCommit.tree.sha, tree }),
+        });
+        const commit = await ghRequest(r + "/git/commits", {
+          method: "POST",
+          body: JSON.stringify({
+            message: "Actualizar el blog desde el panel de Markdown",
+            tree: newTree.sha,
+            parents: [baseRef.object.sha],
+          }),
+        });
+        await ghRequest(r + "/git/refs/heads/" + encodeURIComponent(branch), {
+          method: "PATCH",
+          body: JSON.stringify({ sha: commit.sha }),
+        });
+        setStatus("Creando el Pull Request…", "warn");
+        return ghRequest(r + "/pulls", {
+          method: "POST",
+          body: JSON.stringify({
+            title: "Actualización del blog",
+            head: branch,
+            base,
+            body: "Artículo generado desde blog-admin.html a partir de Markdown.",
+          }),
+        });
+      }
+
+      $("#btnLoad").addEventListener("click", loadPublished);
+      $("#btnNew").addEventListener("click", createNew);
+      $("#btnPickMd").addEventListener("click", () => $("#mdFile").click());
+      $("#mdFile").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => loadMarkdownFile(String(reader.result), file.name);
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+      $("#btnPickEnv").addEventListener("click", () => $("#envFile").click());
+      $("#envFile").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => applyEnv(String(reader.result), "el archivo " + file.name);
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      let previewTimer = 0;
+      Object.values(fields).forEach((el) => {
+        el.addEventListener("input", () => {
+          state.dirty = true;
+          if (state.current >= 0) {
+            state.posts[state.current] = readForm();
+            renderList();
+          }
+          clearTimeout(previewTimer);
+          previewTimer = setTimeout(updatePreview, 180);
+        });
+      });
+      fields.title.addEventListener("blur", () => {
+        if (!fields.slug.value.trim()) fields.slug.value = P.slugify(fields.title.value);
+      });
+
+      $("#btnDownload").addEventListener("click", async () => {
+        try {
+          const files = await buildFiles();
+          const blob = zipStore(files);
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "blog-actualizacion.zip";
+          a.click();
+          URL.revokeObjectURL(a.href);
+          setStatus("Archivos descargados. Copia el contenido del zip en el repositorio para publicarlo a mano.", "ok");
+        } catch (err) {
+          setStatus(err.message, "err");
+        }
+      });
+
+      const modal = $("#confirmModal");
+      $("#btnPublish").addEventListener("click", () => modal.classList.add("show"));
+      $("#btnModalCancel").addEventListener("click", () => modal.classList.remove("show"));
+      $("#btnModalConfirm").addEventListener("click", async () => {
+        modal.classList.remove("show");
+        const btn = $("#btnPublish");
+        btn.disabled = true;
+        try {
+          const files = await buildFiles();
+          const pr = await createPullRequest(files);
+          setStatus('Pull Request creado: <a href="' + pr.html_url + '" target="_blank" rel="noopener">' + pr.html_url + "</a>. El sitio se actualiza cuando lo fusiones.", "ok");
+        } catch (err) {
+          let msg = "No se pudo crear el Pull Request: " + err.message;
+          if (/40[13]/.test(err.message)) msg += ' — revisa que el GITHUB_TOKEN de tu .env sea válido y tenga "Contents" y "Pull requests" en Read and write.';
+          setStatus(msg, "err");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      loadEnv();
+      if (location.protocol === "file:") {
+        setStatus('Abriste el panel desde tu computador: usa "Cargar .md…" o sirve la carpeta con python3 -m http.server.', "warn");
+      } else {
+        loadPublished();
+      }
+    </script>
+  </body>
+</html>
