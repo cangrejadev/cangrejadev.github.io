@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/blog/posts/:slug", "destination": "/api/blog/post?slug=:slug" }
+  ]
+}

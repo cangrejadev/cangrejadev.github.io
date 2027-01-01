@@ -107,7 +107,7 @@
       .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
       .field { margin-bottom: 10px; }
       .field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
-      .field input, .field textarea, .md {
+      .field input, .field textarea, .field select, .md {
         width: 100%;
         border: 2px solid var(--ink);
         border-radius: 10px;
@@ -186,21 +186,21 @@
       <img src="assets/img/logo-cangreja.png" alt="Cangreja.dev" width="165" height="38" />
       <div class="adm-title">
         <h1>Panel del blog</h1>
-        <span>Markdown · blog/content</span>
+        <span>Notion · Blog cangreja.dev</span>
       </div>
       <div class="adm-top-actions">
         <a class="btn btn-sm" href="admin.html">Panel de contenido</a>
-        <button type="button" class="btn btn-sm" id="btnDownload" disabled>Descargar archivos</button>
-        <button type="button" class="btn btn-sm btn-primary" id="btnPublish" disabled>Publicar (crear Pull Request)</button>
+        <button type="button" class="btn btn-sm" id="btnDownload" disabled>Descargar Markdown</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btnPublish" disabled>Guardar en Notion</button>
       </div>
     </header>
 
     <div class="layout">
       <aside class="sidebar">
         <h2>Artículos</h2>
-        <p class="hint">Carga los Markdown publicados o abre un archivo <code>.md</code> de tu computador.</p>
+        <p class="hint">Carga los artículos desde Notion. Guardar actualiza la base, sin Pull Request.</p>
         <div class="toolbar">
-          <button type="button" class="btn btn-sm btn-primary" id="btnLoad">Cargar publicados</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btnLoad">Cargar desde Notion</button>
           <button type="button" class="btn btn-sm" id="btnNew">Nuevo</button>
         </div>
         <div class="toolbar">
@@ -213,31 +213,19 @@
       <main class="editor">
         <div id="status" class="status" role="status"></div>
         <details class="setup" open>
-          <summary>Conexión y publicación</summary>
+          <summary>Conexión con Notion</summary>
           <p class="hint">
-            El token se lee del archivo <code>.env</code> local, igual que en el panel de contenido.
-            Sirve la carpeta con <code>python3 -m http.server</code> y abre
-            <code>http://localhost:8000/blog-admin.html</code>. El token no se guarda en el navegador.
+            El token de Notion vive solo en el servidor local. Copia <code>.env.example</code> como
+            <code>.env</code> y pon <code>NOTION_TOKEN</code> (un token personal de Notion, o el de una integración
+            interna con la que hayas compartido la base
+            <a href="https://app.notion.com/p/4482f5580bf48172acd1f10c97fd625c" target="_blank" rel="noopener">Blog cangreja.dev</a>).
+            Arranca
+            <code>python3 scripts/blog_notion_server.py</code>. Luego abre
+            <code>http://localhost:8000/blog-admin.html</code>. El token no llega al navegador.
+            En cangreja.dev, que se sirve desde Vercel, el sitio lee Notion cuando
+            <code>NOTION_TOKEN</code> está en el proyecto de Vercel. También puedes editar el artículo directamente en la base.
           </p>
-          <div class="toolbar">
-            <p class="token-state" id="tokenState">Token de GitHub: buscando .env…</p>
-            <button type="button" class="btn btn-sm" id="btnPickEnv">Elegir archivo .env…</button>
-            <input type="file" id="envFile" />
-          </div>
-          <div class="grid-2">
-            <div class="field">
-              <label for="ghOwner">Owner</label>
-              <input type="text" id="ghOwner" value="cangrejadev" spellcheck="false" />
-            </div>
-            <div class="field">
-              <label for="ghRepo">Repositorio</label>
-              <input type="text" id="ghRepo" value="cangrejadev.github.io" spellcheck="false" />
-            </div>
-          </div>
-          <div class="field">
-            <label for="ghBase">Rama base</label>
-            <input type="text" id="ghBase" value="main" spellcheck="false" />
-          </div>
+          <p class="token-state" id="tokenState">Notion: comprobando el servidor local…</p>
         </details>
 
         <h2>Front matter</h2>
@@ -253,6 +241,13 @@
           <div class="field">
             <label for="fDate">Fecha</label>
             <input id="fDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="fStatus">Estado</label>
+            <select id="fStatus">
+              <option value="Publicado">Publicado</option>
+              <option value="Borrador">Borrador</option>
+            </select>
           </div>
           <div class="field">
             <label for="fFeatured">Imagen destacada</label>
@@ -295,14 +290,14 @@
 
     <div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
       <div class="card">
-        <h3 id="confirmTitle">¿Publicar el artículo?</h3>
+        <h3 id="confirmTitle">¿Guardar el artículo en Notion?</h3>
         <p>
-          Se creará una rama y un Pull Request con el Markdown, la página del artículo,
-          <code>blog/posts.json</code>, el listado <code>/blog/</code> y los 3 artículos del inicio.
+          Se actualizará la base <strong>Blog cangreja.dev</strong>. No se crea un Pull Request.
+          Si el estado es Publicado, el sitio lo muestra cuando puede leer Notion a través del servidor.
         </p>
         <div class="modal-actions">
           <button type="button" class="btn btn-sm" id="btnModalCancel">Cancelar</button>
-          <button type="button" class="btn btn-sm btn-primary" id="btnModalConfirm">Crear Pull Request</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btnModalConfirm">Guardar en Notion</button>
         </div>
       </div>
     </div>
@@ -313,13 +308,9 @@
 
       const $ = (sel) => document.querySelector(sel);
       const P = window.BlogPipeline;
-      const GH_SETTINGS_KEY = "blog-admin-gh-settings-v1";
-
       const state = {
         posts: [],
         current: -1,
-        blogIndex: "",
-        homeIndex: "",
         dirty: false,
         userTouched: false,
       };
@@ -328,6 +319,7 @@
         title: $("#fTitle"),
         slug: $("#fSlug"),
         date: $("#fDate"),
+        status: $("#fStatus"),
         featured: $("#fFeatured"),
         card: $("#fCard"),
         excerpt: $("#fExcerpt"),
@@ -368,6 +360,7 @@
           tags: [],
           featured: "",
           card: "",
+          status: "Borrador",
         };
       }
 
@@ -376,6 +369,7 @@
         meta.title = fields.title.value.trim();
         meta.slug = P.slugify(fields.slug.value.trim() || meta.title);
         meta.date = fields.date.value || today();
+        meta.status = fields.status.value === "Publicado" ? "Publicado" : "Borrador";
         meta.featured = fields.featured.value.trim();
         meta.card = fields.card.value.trim() || meta.featured;
         meta.excerpt = fields.excerpt.value.trim();
@@ -393,6 +387,7 @@
         fields.title.value = meta.title || "";
         fields.slug.value = meta.slug || "";
         fields.date.value = meta.date || today();
+        fields.status.value = meta.status === "Publicado" ? "Publicado" : "Borrador";
         fields.featured.value = meta.featured || "";
         fields.card.value = meta.card || "";
         fields.excerpt.value = meta.excerpt || "";
@@ -410,7 +405,7 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "post-btn" + (idx === state.current ? " active" : "");
-          btn.innerHTML = (entry.meta.title || "(sin título)") + "<small>" + (entry.meta.date || "") + " · " + (entry.meta.slug || "") + "</small>";
+          btn.innerHTML = (entry.meta.title || "(sin título)") + "<small>" + (entry.meta.status || "Borrador") + " · " + (entry.meta.date || "") + " · " + (entry.meta.slug || "") + "</small>";
           btn.addEventListener("click", () => selectPost(idx));
           box.appendChild(btn);
         });
@@ -444,30 +439,34 @@
         state.posts[state.current] = entry;
       }
 
-      async function fetchText(path) {
-        const res = await fetch(path, { cache: "no-store" });
-        if (!res.ok) throw new Error("No se pudo leer " + path + " (HTTP " + res.status + ")");
-        return res.text();
+      async function api(path, opts) {
+        const res = await fetch(path, Object.assign({ cache: "no-store" }, opts || {}));
+        let data = null;
+        try { data = await res.json(); } catch (e) { data = null; }
+        if (!res.ok) throw new Error((data && data.error) || ("HTTP " + res.status));
+        return data;
       }
 
       async function loadPublished() {
         try {
-          const posts = JSON.parse(await fetchText("blog/posts.json"));
+          setStatus("Cargando artículos desde Notion…", "warn");
+          const listed = await api("/api/blog/posts?drafts=1");
           const loaded = [];
-          for (const post of posts) {
-            const md = await fetchText("blog/content/" + post.slug + ".md");
-            loaded.push(P.parseFrontMatter(md));
+          for (const item of listed.posts || []) {
+            const slug = item.meta && item.meta.slug;
+            if (!slug) continue;
+            const post = await api("/api/blog/posts/" + encodeURIComponent(slug));
+            post.meta._loadedSlug = post.meta.slug;
+            loaded.push(post);
           }
           if (state.userTouched) return;
           state.posts = loaded;
-          state.blogIndex = await fetchText("blog/index.html");
-          state.homeIndex = await fetchText("index.html");
           state.current = -1;
           renderList();
           if (state.posts.length) selectPost(0);
-          setStatus("Se cargaron " + state.posts.length + " artículos desde blog/content.", "ok");
+          setStatus("Se cargaron " + state.posts.length + " artículos desde Notion.", "ok");
         } catch (err) {
-          setStatus("No se pudieron cargar los artículos: " + err.message, "err");
+          setStatus("No se pudieron cargar los artículos desde Notion: " + err.message + ". Arranca python3 scripts/blog_notion_server.py con NOTION_TOKEN en .env.", "err");
         }
       }
 
@@ -497,222 +496,21 @@
         setStatus("Markdown cargado desde " + name + ".", "ok");
       }
 
-      function crc32(bytes) {
-        let c = ~0;
-        for (let i = 0; i < bytes.length; i++) {
-          c ^= bytes[i];
-          for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
-        }
-        return ~c >>> 0;
-      }
-
-      function zipStore(files) {
-        const encoder = new TextEncoder();
-        const chunks = [];
-        const central = [];
-        let offset = 0;
-        Object.keys(files).forEach((name) => {
-          const data = encoder.encode(files[name]);
-          const nameBytes = encoder.encode(name);
-          const crc = crc32(data);
-          const local = new Uint8Array(30 + nameBytes.length);
-          const lv = new DataView(local.buffer);
-          lv.setUint32(0, 0x04034b50, true);
-          lv.setUint16(8, 0, true);
-          lv.setUint32(14, crc, true);
-          lv.setUint32(18, data.length, true);
-          lv.setUint32(22, data.length, true);
-          lv.setUint16(26, nameBytes.length, true);
-          local.set(nameBytes, 30);
-          chunks.push(local, data);
-          const dir = new Uint8Array(46 + nameBytes.length);
-          const dv = new DataView(dir.buffer);
-          dv.setUint32(0, 0x02014b50, true);
-          dv.setUint16(10, 0, true);
-          dv.setUint32(16, crc, true);
-          dv.setUint32(20, data.length, true);
-          dv.setUint32(24, data.length, true);
-          dv.setUint16(28, nameBytes.length, true);
-          dv.setUint32(42, offset, true);
-          dir.set(nameBytes, 46);
-          central.push(dir);
-          offset += local.length + data.length;
-        });
-        const centralSize = central.reduce((n, c) => n + c.length, 0);
-        const end = new Uint8Array(22);
-        const ev = new DataView(end.buffer);
-        ev.setUint32(0, 0x06054b50, true);
-        ev.setUint16(8, central.length, true);
-        ev.setUint16(10, central.length, true);
-        ev.setUint32(12, centralSize, true);
-        ev.setUint32(16, offset, true);
-        return new Blob([...chunks, ...central, end], { type: "application/zip" });
-      }
-
-      async function ensureSiteFiles() {
-        if (!state.blogIndex) state.blogIndex = await fetchText("blog/index.html");
-        if (!state.homeIndex) state.homeIndex = await fetchText("index.html");
-      }
-
-      async function buildFiles() {
-        commitForm();
-        await ensureSiteFiles();
-        const current = state.posts[state.current];
-        if (!current || !current.meta.slug || !current.meta.title) {
-          throw new Error("El artículo necesita título y slug.");
-        }
-        const dup = state.posts.filter((p) => p.meta.slug === current.meta.slug);
-        if (dup.length > 1) throw new Error("Hay más de un artículo con el slug " + current.meta.slug + ".");
-        return P.collectPublishFiles(state.posts, state.blogIndex, state.homeIndex, current.meta.slug);
-      }
-
-      /* ---------- .env + GitHub, mismo modelo que admin.html ---------- */
-      const gh = { owner: $("#ghOwner"), repo: $("#ghRepo"), base: $("#ghBase") };
-      let envToken = "";
-      try {
-        const s = JSON.parse(localStorage.getItem(GH_SETTINGS_KEY) || "{}");
-        if (s.owner) gh.owner.value = s.owner;
-        if (s.repo) gh.repo.value = s.repo;
-        if (s.base) gh.base.value = s.base;
-      } catch (e) {}
-      Object.values(gh).forEach((inp) =>
-        inp.addEventListener("change", () => {
-          try {
-            localStorage.setItem(GH_SETTINGS_KEY, JSON.stringify({
-              owner: gh.owner.value.trim(),
-              repo: gh.repo.value.trim(),
-              base: gh.base.value.trim(),
-            }));
-          } catch (e) {}
-        })
-      );
-
-      function isLocalHost() {
-        return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-      }
-      function parseEnv(text) {
-        const vars = {};
-        text.split(/\r?\n/).forEach((line) => {
-          const m = line.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
-          if (!m) return;
-          let v = m[2];
-          const quoted = v.match(/^(["'])(.*?)\1/);
-          vars[m[1]] = quoted ? quoted[2] : v.replace(/\s+#.*$/, "");
-        });
-        return vars;
-      }
-      function setTokenState(msg, ok) {
+      async function checkNotion() {
         const el = $("#tokenState");
-        el.textContent = msg;
-        el.classList.toggle("ok", !!ok);
-      }
-      function applyEnv(text, origin) {
-        if (/^\s*</.test(text)) {
-          return setTokenState("Token de GitHub: el servidor devolvió una página web en lugar del .env. Usa “Elegir archivo .env…”.", false);
-        }
-        const env = parseEnv(text);
-        const token = env.GITHUB_TOKEN || env.GH_TOKEN || env.GITHUB_PAT;
-        if (env.GITHUB_OWNER) gh.owner.value = env.GITHUB_OWNER;
-        if (env.GITHUB_REPO) gh.repo.value = env.GITHUB_REPO;
-        if (env.GITHUB_BASE) gh.base.value = env.GITHUB_BASE;
-        if (!token) return setTokenState("Token de GitHub: " + origin + " no tiene GITHUB_TOKEN.", false);
-        envToken = token;
-        setTokenState("Token de GitHub: cargado desde " + origin + " ✓", true);
-      }
-      async function loadEnv() {
-        if (!isLocalHost()) {
-          return setTokenState("Token de GitHub: aquí no se lee el .env automáticamente (solo en localhost). Usa “Elegir archivo .env…” o descarga los archivos.", false);
-        }
         try {
-          const res = await fetch(".env", { cache: "no-store" });
-          if (!res.ok) {
-            return setTokenState("Token de GitHub: el servidor no entrega el .env (HTTP " + res.status + "). Usa “Elegir archivo .env…”.", false);
+          const health = await api("/api/blog/health");
+          if (health.ok) {
+            el.textContent = "Notion: el servidor local tiene el token y puede leer la base ✓";
+            el.classList.add("ok");
+          } else {
+            el.textContent = "Notion: el servidor responde, pero falta NOTION_TOKEN en .env.";
+            el.classList.remove("ok");
           }
-          applyEnv(await res.text(), "el .env");
-        } catch (e) {
-          setTokenState("Token de GitHub: no se pudo pedir el .env al servidor. Usa “Elegir archivo .env…”.", false);
+        } catch (err) {
+          el.textContent = "Notion: abre el panel con python3 scripts/blog_notion_server.py. python3 -m http.server no puede guardar en Notion.";
+          el.classList.remove("ok");
         }
-      }
-
-      function b64(str) {
-        const bytes = new TextEncoder().encode(str);
-        let bin = "";
-        bytes.forEach((b) => (bin += String.fromCharCode(b)));
-        return btoa(bin);
-      }
-
-      async function ghRequest(path, opts) {
-        opts = opts || {};
-        if (!envToken) throw new Error("Falta el token: agrega GITHUB_TOKEN a tu archivo .env y abre el panel desde localhost.");
-        const res = await fetch("https://api.github.com/" + path, {
-          ...opts,
-          headers: {
-            Authorization: "Bearer " + envToken,
-            Accept: "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28",
-            ...(opts.body ? { "Content-Type": "application/json" } : {}),
-          },
-        });
-        if (!res.ok) {
-          let detail = "";
-          try { detail = (await res.json()).message || ""; } catch (e) {}
-          throw new Error("GitHub " + res.status + " en " + path.split("?")[0] + (detail ? ": " + detail : ""));
-        }
-        return res.status === 204 ? null : res.json();
-      }
-
-      async function createPullRequest(files) {
-        const owner = gh.owner.value.trim();
-        const repo = gh.repo.value.trim();
-        const base = gh.base.value.trim() || "main";
-        if (!owner || !repo) throw new Error("Falta el owner o el repositorio.");
-        const r = "repos/" + owner + "/" + repo;
-        const branch = "blog-update-" + new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
-        setStatus("Leyendo la rama " + base + "…", "warn");
-        const baseRef = await ghRequest(r + "/git/ref/heads/" + encodeURIComponent(base));
-        const baseCommit = await ghRequest(r + "/git/commits/" + baseRef.object.sha);
-        setStatus("Creando la rama " + branch + "…", "warn");
-        await ghRequest(r + "/git/refs", {
-          method: "POST",
-          body: JSON.stringify({ ref: "refs/heads/" + branch, sha: baseRef.object.sha }),
-        });
-        const tree = [];
-        const paths = Object.keys(files);
-        for (let i = 0; i < paths.length; i++) {
-          const path = paths[i];
-          setStatus("Subiendo " + path + " (" + (i + 1) + "/" + paths.length + ")…", "warn");
-          const blob = await ghRequest(r + "/git/blobs", {
-            method: "POST",
-            body: JSON.stringify({ content: b64(files[path]), encoding: "base64" }),
-          });
-          tree.push({ path, mode: "100644", type: "blob", sha: blob.sha });
-        }
-        const newTree = await ghRequest(r + "/git/trees", {
-          method: "POST",
-          body: JSON.stringify({ base_tree: baseCommit.tree.sha, tree }),
-        });
-        const commit = await ghRequest(r + "/git/commits", {
-          method: "POST",
-          body: JSON.stringify({
-            message: "Actualizar el blog desde el panel de Markdown",
-            tree: newTree.sha,
-            parents: [baseRef.object.sha],
-          }),
-        });
-        await ghRequest(r + "/git/refs/heads/" + encodeURIComponent(branch), {
-          method: "PATCH",
-          body: JSON.stringify({ sha: commit.sha }),
-        });
-        setStatus("Creando el Pull Request…", "warn");
-        return ghRequest(r + "/pulls", {
-          method: "POST",
-          body: JSON.stringify({
-            title: "Actualización del blog",
-            head: branch,
-            base,
-            body: "Artículo generado desde blog-admin.html a partir de Markdown.",
-          }),
-        });
       }
 
       $("#btnLoad").addEventListener("click", loadPublished);
@@ -726,42 +524,36 @@
         reader.readAsText(file);
         e.target.value = "";
       });
-      $("#btnPickEnv").addEventListener("click", () => $("#envFile").click());
-      $("#envFile").addEventListener("change", (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => applyEnv(String(reader.result), "el archivo " + file.name);
-        reader.readAsText(file);
-        e.target.value = "";
-      });
-
       let previewTimer = 0;
+      function onField() {
+        state.dirty = true;
+        if (state.current >= 0) {
+          state.posts[state.current] = readForm();
+          renderList();
+        }
+        clearTimeout(previewTimer);
+        previewTimer = setTimeout(updatePreview, 180);
+      }
       Object.values(fields).forEach((el) => {
-        el.addEventListener("input", () => {
-          state.dirty = true;
-          if (state.current >= 0) {
-            state.posts[state.current] = readForm();
-            renderList();
-          }
-          clearTimeout(previewTimer);
-          previewTimer = setTimeout(updatePreview, 180);
-        });
+        el.addEventListener("input", onField);
+        el.addEventListener("change", onField);
       });
       fields.title.addEventListener("blur", () => {
         if (!fields.slug.value.trim()) fields.slug.value = P.slugify(fields.title.value);
       });
 
-      $("#btnDownload").addEventListener("click", async () => {
+      $("#btnDownload").addEventListener("click", () => {
         try {
-          const files = await buildFiles();
-          const blob = zipStore(files);
+          commitForm();
+          const current = state.posts[state.current];
+          if (!current || !current.meta.slug) throw new Error("El artículo necesita slug.");
+          const blob = new Blob([P.serializeMarkdown(current.meta, current.body)], { type: "text/markdown" });
           const a = document.createElement("a");
           a.href = URL.createObjectURL(blob);
-          a.download = "blog-actualizacion.zip";
+          a.download = current.meta.slug + ".md";
           a.click();
           URL.revokeObjectURL(a.href);
-          setStatus("Archivos descargados. Copia el contenido del zip en el repositorio para publicarlo a mano.", "ok");
+          setStatus("Markdown descargado. El guardado del blog se hace en Notion.", "ok");
         } catch (err) {
           setStatus(err.message, "err");
         }
@@ -775,21 +567,34 @@
         const btn = $("#btnPublish");
         btn.disabled = true;
         try {
-          const files = await buildFiles();
-          const pr = await createPullRequest(files);
-          setStatus('Pull Request creado: <a href="' + pr.html_url + '" target="_blank" rel="noopener">' + pr.html_url + "</a>. El sitio se actualiza cuando lo fusiones.", "ok");
+          commitForm();
+          const current = state.posts[state.current];
+          if (!current || !current.meta.slug || !current.meta.title) {
+            throw new Error("El artículo necesita título y slug.");
+          }
+          const previousSlug = current.meta._loadedSlug || current.meta.slug;
+          setStatus("Guardando en Notion…", "warn");
+          const saved = await api("/api/blog/posts", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ meta: current.meta, body: current.body, previousSlug: previousSlug }),
+          });
+          saved.meta._loadedSlug = saved.meta.slug;
+          state.posts[state.current] = saved;
+          writeForm(saved);
+          renderList();
+          state.dirty = false;
+          setStatus("Artículo guardado en Notion. No se creó ningún Pull Request.", "ok");
         } catch (err) {
-          let msg = "No se pudo crear el Pull Request: " + err.message;
-          if (/40[13]/.test(err.message)) msg += ' — revisa que el GITHUB_TOKEN de tu .env sea válido y tenga "Contents" y "Pull requests" en Read and write.';
-          setStatus(msg, "err");
+          setStatus("No se pudo guardar en Notion: " + err.message, "err");
         } finally {
           btn.disabled = false;
         }
       });
 
-      loadEnv();
+      checkNotion();
       if (location.protocol === "file:") {
-        setStatus('Abriste el panel desde tu computador: usa "Cargar .md…" o sirve la carpeta con python3 -m http.server.', "warn");
+        setStatus("Abriste el panel como archivo. Arranca python3 scripts/blog_notion_server.py y entra por http://localhost:8000/blog-admin.html.", "warn");
       } else {
         loadPublished();
       }
